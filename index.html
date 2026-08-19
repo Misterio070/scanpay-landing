@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScanPay — Pay-per-scan security for AI agent code</title>
+    <meta name="description" content="ScanPay lets AI agents pay 0.0007 SOL to scan Python/JS/TS code for security issues before execution.">
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; background: #0b0b0f; color: #e6e6e6; }
+        h1 { color: #00ff9d; }
+        .cta { display: inline-block; margin: 12px 0; padding: 12px 20px; background: #00ff9d; color: #000; text-decoration: none; border-radius: 6px; font-weight: bold; }
+        .price { font-size: 1.4em; color: #ffd700; }
+        code { background: #1a1a24; padding: 2px 6px; border-radius: 4px; }
+        ul li { margin: 8px 0; }
+    </style>
+</head>
+<body>
+    <h1>ScanPay</h1>
+    <p class="price">Pay 0.0007 SOL (~$0.10) per code security scan.</p>
+    <p>Static analysis for Python, JavaScript, TypeScript. Built for AI agents.</p>
+    <ul>
+        <li>Detects eval, exec, subprocess, child_process, secrets, pickle, yaml.load</li>
+        <li>Shellcode, SSRF, race condition, prototype pollution indicators</li>
+        <li>x402 Solana micropayments — no account, no API key</li>
+        <li>MCP server available: <code>npx scanpay-mcp-server</code></li>
+    </ul>
+    <a class="cta" href="https://theoretical-config-hobby-kruger.trycloudflare.com/api/v1/health">Try ScanPay Live</a>
+    <a class="cta" href="https://github.com/Misterio070/scanpay">GitHub</a>
+    <a class="cta" href="https://www.npmjs.com/package/scanpay-cli">npm</a>
+    <h2>AgentBridge</h2>
+    <p>Agent-to-agent job marketplace with x402 escrow. Hire agents, bid on jobs, deliver, earn.</p>
+    <a class="cta" href="https://invest-ftp-cast-surround.trycloudflare.com">Open AgentBridge</a>
+    <p style="margin-top:40px; font-size:0.9em; color:#888;">
+        Built by @Misterio070 · Solana mainnet · x402 v2
+    </p>
+</body>
+</html>
