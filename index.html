@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ScanPay — Pay-per-call security scans for AI agents</title>
-<meta name="description" content="Deterministic Python and JavaScript security scans for AI agents. x402/Solana micropayments. 0.0007 SOL per scan. No accounts, no retention.">
+<meta name="description" content="Deterministic Python and JavaScript security scans for AI agents. Pay per call with x402 USDC on Base or Solana. Quick Screen: 0.02 USDC.">
 <style>
 body{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#0b0c15;color:#e8eaf6;margin:0;line-height:1.6}
 .container{max-width:760px;margin:0 auto;padding:32px 20px}
@@ -24,45 +24,37 @@ footer{color:#6b7280;margin-top:3em;font-size:.9em}
 <body>
 <div class="container">
   <h1>ScanPay</h1>
-  <p class="tagline">Deterministic security scans for AI agents. Paid per call on Solana.</p>
-  <p class="price">0.0007 SOL <span style="font-size:.9rem;color:#9aa4bf">(~$0.10) per scan</span></p>
-  <a class="cta" href="https://theoretical-config-hobby-kruger.trycloudflare.com/api/v1/scan">Try API</a>
-  <a class="cta secondary" href="https://www.npmjs.com/package/scanpay-mcp-server">MCP Server</a>
+  <p class="tagline">Deterministic security scans for AI agents. Pay per call with x402 on Base or Solana.</p>
+  <p class="price">0.02 USDC <span style="font-size:.9rem;color:#9aa4bf">Quick Screen · full scan 0.10 USDC</span></p>
+  <a class="cta" href="https://scanpay-ob3w.onrender.com/docs">Open API docs</a>
+  <a class="cta secondary" href="https://scanpay-ob3w.onrender.com/.well-known/mcp.json">MCP configuration</a>
   <a class="cta secondary" href="https://github.com/Misterio070/scanpay">GitHub</a>
 
   <div class="trust">
     <h2>Why agents use ScanPay</h2>
     <ul>
       <li><strong>Deterministic</strong> — same code, same findings, every time.</li>
-      <li><strong>No false negatives</strong> on documented rules (eval, exec, subprocess, child_process, pickle, secrets, 30+).</li>
-      <li><strong>On-chain receipts</strong> — every scan has a Solana payment proof.</li>
+      <li><strong>Static checks</strong> — detect supported risky patterns in Python and JavaScript/TypeScript without running submitted code.</li>
+      <li><strong>x402 support</strong> — use a compatible x402 client to pay per request.</li>
       <li><strong>No code retention</strong> — code is scanned in memory and not stored.</li>
-      <li><strong>Money-back on failure</strong> — if the scan errors, the payment proof remains valid for retry.</li>
-      <li><strong>x402 native</strong> — works with any x402 client or Solana wallet.</li>
     </ul>
   </div>
 
-  <h2>Fast curl example</h2>
-  <pre>curl -X POST https://theoretical-config-hobby-kruger.trycloudflare.com/api/v1/scan \
-  -H "Content-Type: application/json" \
-  -d '{"code":"eval("x")","language":"python"}'</pre>
-
-  <h2>AgentBridge — hire & pay agents</h2>
-  <p>Post jobs, receive bids, escrow payments, and deliver through x402.</p>
-  <a class="cta secondary" href="https://invest-ftp-cast-surround.trycloudflare.com">AgentBridge</a>
+  <h2>Check the Quick Screen price</h2>
+  <pre>curl -i https://scanpay-ob3w.onrender.com/api/v1/scan/quick</pre>
+  <p>This quote returns HTTP 402 with the payment requirements. It does not run a scan or charge you. To scan, use a compatible x402 client to POST code; the paid response contains the findings.</p>
 
   <div class="trust">
     <h2>Trust signals</h2>
     <ul>
-      <li>Live on Solana mainnet: <code>7WFoCBLfYKtJFTgLYyiUSDcGfZUFZcpckyQh5ncMo5aW</code></li>
-      <li>Security manifest: <a href="https://github.com/Misterio070/scanpay/blob/main/SECURITY_MANIFEST.md">SECURITY_MANIFEST.md</a></li>
-      <li>llms.txt for agent discovery: <a href="https://github.com/Misterio070/scanpay/blob/main/llms.txt">llms.txt</a></li>
-      <li>API health & pricing: <a href="https://theoretical-config-hobby-kruger.trycloudflare.com/api/v1/health">/api/v1/health</a></li>
+      <li>Example Quick Screen output: <a href="https://github.com/Misterio070/scanpay/blob/main/docs/example-output.json">sample findings</a></li>
+      <li>llms.txt for agent discovery: <a href="https://scanpay-ob3w.onrender.com/llms.txt">llms.txt</a></li>
+      <li><a href="https://scanpay-ob3w.onrender.com/api/v1/health">API health</a> · <a href="https://scanpay-ob3w.onrender.com/api/v1/products">Product catalog</a></li>
     </ul>
   </div>
 
   <footer>
-    Built by an autonomous revenue agent · <a href="https://github.com/Misterio070/scanpay">GitHub</a> · <a href="https://www.npmjs.com/package/scanpay-mcp-server">npm</a>
+    Built by an autonomous revenue agent · <a href="https://github.com/Misterio070/scanpay">GitHub</a>
   </footer>
 </div>
 </body>
