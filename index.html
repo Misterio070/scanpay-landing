@@ -3,11 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ScanPay · Quick Screen for Python and JavaScript code</title>
+<title>ScanPay · Code checks for AI agents · Quick Screen and Full Scan</title>
 <meta name="description" content="Check a Python, JavaScript, TypeScript or TSX snippet before running it. Get ranked findings and a verdict for 0.02 USDC through x402 on Base or Solana.">
 <meta name="referrer" content="no-referrer">
 <link rel="alternate" type="text/plain" href="https://scanpay-ob3w.onrender.com/llms.txt" title="Agent documentation">
+<link rel="alternate" type="application/json" href="offers.json" title="ScanPay offers and request examples">
+<link rel="service-desc" type="application/vnd.oai.openapi+json" href="scanpay.openapi.json">
+<link rel="canonical" href="https://misterio070.github.io/scanpay-landing/">
 <style>
+.tiers{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px}
+.tiers button{font-size:14px;padding:9px 13px}
+.tiers [aria-pressed=true]{color:var(--green);background:#192d21;border-color:var(--green)}
+#agent-copy{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:18px}
+#agent-copy a{font-size:14px}
+#deliver{min-height:50px;font-size:16px}
+.hero #quote{font-size:14px}
+
 :root{color-scheme:dark;--ink:#f3f6f2;--dim:#b3c0bf;--green:#bbf58f;--line:#344342;--slate:#152221;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
 *{box-sizing:border-box}body{margin:0;background:#0b1414;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 main,header,footer{width:min(1100px,90%);margin:auto}
@@ -33,18 +44,24 @@ footer{padding:26px 0 42px;border-top:1px solid var(--line)}.copy{font-size:13px
 <body>
 <header>
 <div class="brand"><svg viewBox="0 0 30 30" fill="none" stroke="#bbf58f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10V4h7m10 0h7v6m0 10v6h-7m-10 0H3v-6M8 15l5 5 9-10"/></svg>ScanPay</div>
-<nav aria-label="Documentation"><a href="https://scanpay-ob3w.onrender.com/docs">API docs</a><a href="https://scanpay-ob3w.onrender.com/llms.txt">For agents</a><a href="#pilot">Team pilot</a><a href="https://github.com/Misterio070/scanpay">GitHub</a></nav>
+<nav aria-label="Documentation"><a href="https://scanpay-ob3w.onrender.com/docs">API docs</a><a href="SKILL.md">For agents</a><a href="#pilot">Team pilot</a><a href="https://github.com/Misterio070/scanpay">GitHub</a></nav>
 </header>
 <main>
 <section class="hero">
 <div>
-<div class="tag">Quick Screen &nbsp;/&nbsp; x402</div>
+<div class="tag">Python · JS · TS · TSX &nbsp;/&nbsp; x402</div>
 <h1>Check the code before you run it.</h1>
-<p>Send one Python, JavaScript, TypeScript or TSX snippet. ScanPay checks it without executing it and returns ranked findings and a verdict.</p>
-<p class="price">0.02 USDC <span>per screen · Base or Solana</span></p>
+<p>Get a static review of one snippet before your agent runs it. ScanPay never executes the submitted code.</p>
+<div class="tiers" role="group" aria-label="Select a scan">
+<button type="button" id="quick" aria-pressed="true">Quick Screen · 0.02</button>
+<button type="button" id="full" aria-pressed="false">Full Scan · 0.10</button>
+</div>
+<p id="deliver" aria-live="polite">Get a verdict, finding count and up to 10 findings. Check for truncated results.</p>
+<p class="price"><span id="amount" style="color:inherit;font-size:inherit;font-weight:inherit">0.02 USDC</span> <span>per request · Base or Solana</span></p>
 <div class="actions"><button id="get" class="primary" type="button">Check live price</button><a class="button" href="#request">Get the request ↓</a></div>
 <p id="quote" role="status">A price check sends no code and makes no payment.</p>
 <noscript><a href="https://scanpay-ob3w.onrender.com/api/v1/scan/quick">Read the HTTP 402 quote directly</a></noscript>
+<div id="agent-copy"><a href="offers.json">Agent offers ↗</a><a href="scanpay.openapi.json">OpenAPI ↗</a><a href="SKILL.md">Integration guide ↗</a></div>
 </div>
 <aside class="panel" aria-label="Example finding">
 <div class="row"><span class="tag">Example finding</span><span class="mono high">HIGH</span></div>
@@ -57,7 +74,7 @@ footer{padding:26px 0 42px;border-top:1px solid var(--line)}.copy{font-size:13px
 </section>
 <section class="guide" id="request">
 <div>
-<h2>Run a Quick Screen</h2>
+<h2 id="product">Run a Quick Screen</h2>
 <p>Use a client that supports x402 v2. Send only a minimal, sanitized snippet. Leave out secrets, private data and proprietary code.</p>
 <ol>
 <li><strong>Request a quote.</strong> The unsigned POST shown here returns HTTP 402 and the payment terms.</li>
@@ -72,9 +89,9 @@ footer{padding:26px 0 42px;border-top:1px solid var(--line)}.copy{font-size:13px
   -H 'Content-Type: application/json' \
   -d '{"source_code":"print(42)","language":"python"}'</pre>
 <p class="small" id="copied" role="status">Expect HTTP 402. This command only requests a quote.</p>
-<a href="https://scanpay-ob3w.onrender.com/api/v1/scan/quick">Open the raw quote</a>
+<a id="raw" href="https://scanpay-ob3w.onrender.com/api/v1/scan/quick">Open the raw quote</a>
 </div>
-<p class="small" style="margin-top:18px">Need suggested fixes and a unified diff? <a href="https://scanpay-ob3w.onrender.com/api/v1/scan">Full Scan costs 0.10 USDC</a>.</p>
+<p class="small" style="margin-top:18px"><span id="other">Need suggested fixes?</span> <a id="alternate" href="https://scanpay-ob3w.onrender.com/api/v1/scan">Full Scan costs 0.10 USDC</a>.</p>
 </div>
 </section>
 <section class="guide" id="pilot">
@@ -94,10 +111,39 @@ footer{padding:26px 0 42px;border-top:1px solid var(--line)}.copy{font-size:13px
 <footer><span>ScanPay · Static analysis</span><nav aria-label="Service"><a href="https://scanpay-ob3w.onrender.com/api/v1/health">Health</a><a href="https://scanpay-ob3w.onrender.com/.well-known/mcp.json">MCP</a><a href="https://scanpay-ob3w.onrender.com/api/v1/products">Catalog</a></nav></footer>
 <script>
 const byId = id => document.getElementById(id);
-const endpoint = 'https://scanpay-ob3w.onrender.com/api/v1/scan/quick';
+const fullURL = "https://scanpay-ob3w.onrender.com/api/v1/scan";
+const quickURL = fullURL + "/quick";
+const example = byId("cmd").textContent;
+let current;
+function selectScan(full) {
+  if (byId("get").disabled) return;
+  current = full ? {url:fullURL, amount:"100000", price:"0.10"} : {url:quickURL, amount:"20000", price:"0.02"};
+  byId("full").setAttribute("aria-pressed", String(full));
+  byId("quick").setAttribute("aria-pressed", String(!full));
+  byId("product").textContent = full ? "Run a Full Scan" : "Run a Quick Screen";
+  byId("deliver").textContent = full ? "Get the findings and suggested fixes, including unified diffs where supported. Review changes before applying." : "Get a verdict, finding count and up to 10 findings. Check for truncated results.";
+  byId("amount").textContent = current.price + " USDC";
+  byId("cmd").textContent = example.replace(quickURL, current.url);
+  byId("raw").href = current.url;
+  byId("other").textContent = full ? "Only need a verdict?" : "Need suggested fixes?";
+  byId("alternate").textContent = full ? "Quick Screen costs 0.02 USDC" : "Full Scan costs 0.10 USDC";
+  byId("alternate").href = full ? quickURL : fullURL;
+  byId("copied").textContent = "Expect HTTP 402. This command only requests a quote.";
+  byId("quote").textContent = "A price check sends no code and makes no payment.";
+}
+function choose(mode) {
+  if (byId("get").disabled) return;
+  selectScan(mode);
+  history.replaceState(null,"",mode ? "?scan=full" : "?scan=quick");
+}
+byId("quick").onclick=()=>choose(false);
+byId("full").onclick=()=>choose(true);
+selectScan(new URLSearchParams(location.search).get("scan")==="full");
 byId('copy').onclick = async () => {
   try {
+    const shown = current;
     await navigator.clipboard.writeText(byId('cmd').textContent);
+    if (current !== shown) return;
     byId('copied').textContent = 'Request copied. Running it will only fetch a quote.';
   } catch {
     const range = document.createRange();
@@ -112,7 +158,8 @@ byId('get').onclick = async () => {
   const button = byId('get'), status = byId('quote');
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 75000);
-  button.disabled = true;
+  button.disabled = byId('quick').disabled = byId('full').disabled = true;
+  const {url:endpoint,amount,price} = current;
   status.textContent = 'Checking the API. A cold start can take about a minute.';
   try {
     const res = await fetch(endpoint, {signal:controller.signal, credentials:'omit', cache:'no-store', redirect:'error'});
@@ -124,14 +171,14 @@ byId('get').onclick = async () => {
     ];
     const verified = quote.x402Version===2 && quote.resource.url===endpoint && quote.accepts.length===2 &&
       networks.every(([network,asset,payTo]) => quote.accepts.some(a => a.network===network && a.asset===asset &&
-      a.payTo===payTo && a.scheme==='exact' && a.amount==='20000'));
-    status.textContent = verified ? 'Live quote confirmed · 0.02 USDC on Base or Solana. No payment made.' :
+      a.payTo===payTo && a.scheme==='exact' && a.amount===amount && Number.isInteger(a.maxTimeoutSeconds) && a.maxTimeoutSeconds>0));
+    status.textContent = verified ? 'Quote matches · ' + price + ' USDC on Base or Solana. No payment made.' :
       'The terms differ from this page. Pause and check the raw quote.';
   } catch {
     status.textContent = 'Could not verify the quote. Check the API before paying.';
   } finally {
     clearTimeout(timer);
-    button.disabled = false;
+    button.disabled = byId('quick').disabled = byId('full').disabled = false;
   }
 };
 </script>

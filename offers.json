@@ -1,0 +1,52 @@
+{
+  "vendor": "ScanPay",
+  "version": 1,
+  "documentation": "https://misterio070.github.io/scanpay-landing/SKILL.md",
+  "api": "https://misterio070.github.io/scanpay-landing/scanpay.openapi.json",
+  "protocol": "x402 v2",
+  "scheme": "exact",
+  "currency": "USDC",
+  "networks": [
+    "eip155:8453",
+    "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
+  ],
+  "languages": [
+    "python",
+    "javascript",
+    "typescript",
+    "tsx"
+  ],
+  "products": [
+    {
+      "id": "quick",
+      "name": "Quick Screen",
+      "price_usdc": "0.02",
+      "amount_atomic": "20000",
+      "method": "POST",
+      "url": "https://scanpay-ob3w.onrender.com/api/v1/scan/quick",
+      "quote_method": "GET",
+      "delivery": "Verdict, count and up to 10 findings. Check truncated.",
+      "example": {
+        "source_code": "print(42)",
+        "language": "python"
+      },
+      "details": "https://misterio070.github.io/scanpay-landing/?scan=quick"
+    },
+    {
+      "id": "full",
+      "name": "Full Scan",
+      "price_usdc": "0.10",
+      "amount_atomic": "100000",
+      "method": "POST",
+      "url": "https://scanpay-ob3w.onrender.com/api/v1/scan",
+      "quote_method": "GET",
+      "delivery": "Findings and suggested fixes, with unified diffs where supported.",
+      "example": {
+        "source_code": "print(42)",
+        "language": "python"
+      },
+      "details": "https://misterio070.github.io/scanpay-landing/?scan=full"
+    }
+  ],
+  "terms": "Verify the live 402, exact resource, asset, recipient and amount before authorization. No automatic payment, upgrade or replay. Use only sanitized code you may share."
+}

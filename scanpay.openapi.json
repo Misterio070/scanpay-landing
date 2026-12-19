@@ -1,0 +1,206 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScanPay code checks",
+    "version": "1.0.0",
+    "description": "Single snippet static analysis. GET returns pricing. POST requires separately authorized x402 payment for delivery."
+  },
+  "servers": [
+    {
+      "url": "https://scanpay-ob3w.onrender.com"
+    }
+  ],
+  "paths": {
+    "/api/v1/scan/quick": {
+      "get": {
+        "operationId": "quoteQuick",
+        "summary": "Check Quick Screen terms without code or payment",
+        "responses": {
+          "402": {
+            "description": "Payment terms only. No scan result.",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Base64 x402 v2 JSON"
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "requestQuick",
+        "summary": "Quick Screen · 0.02 USDC per authorized request",
+        "description": "Verdict, count and up to 10 findings. Check truncated. Unsigned requests receive terms. Obtain buyer authorization separately.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "PAYMENT-SIGNATURE",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Supplied only by an authorized x402 client."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Snippet"
+              },
+              "example": {
+                "source_code": "print(42)",
+                "language": "python"
+              }
+            }
+          }
+        },
+        "responses": {
+          "402": {
+            "description": "Payment terms only. No scan result.",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Base64 x402 v2 JSON"
+              }
+            }
+          },
+          "200": {
+            "description": "Verdict, count and up to 10 findings. Check truncated.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input"
+          }
+        }
+      }
+    },
+    "/api/v1/scan": {
+      "get": {
+        "operationId": "quoteFull",
+        "summary": "Check Full Scan terms without code or payment",
+        "responses": {
+          "402": {
+            "description": "Payment terms only. No scan result.",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Base64 x402 v2 JSON"
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "requestFull",
+        "summary": "Full Scan · 0.10 USDC per authorized request",
+        "description": "Findings and suggested fixes, with unified diffs where supported. Unsigned requests receive terms. Obtain buyer authorization separately.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "PAYMENT-SIGNATURE",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Supplied only by an authorized x402 client."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Snippet"
+              },
+              "example": {
+                "source_code": "print(42)",
+                "language": "python"
+              }
+            }
+          }
+        },
+        "responses": {
+          "402": {
+            "description": "Payment terms only. No scan result.",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Base64 x402 v2 JSON"
+              }
+            }
+          },
+          "200": {
+            "description": "Findings and suggested fixes, with unified diffs where supported.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Snippet": {
+        "type": "object",
+        "required": [
+          "source_code",
+          "language"
+        ],
+        "properties": {
+          "source_code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 102400
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "python",
+              "javascript",
+              "typescript",
+              "tsx"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
