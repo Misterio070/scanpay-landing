@@ -9,6 +9,9 @@
 
 ## Delivery Check
 
+- [Connect a buyer agent](https://misterio070.github.io/scanpay-landing/delivery.html) — batch cost, worked example, signed request rules.
+- [Installable buyer skill](https://github.com/Misterio070/scanpay/blob/main/skills/scanpay-delivery/SKILL.md) — after API jobs finish, choose the cheapest result meeting a shared contract.
+
 - [Check API results](https://scanpay-ob3w.onrender.com/api/v1/trust/check) — 0.02 USDC per 1–10 jobs on Base only. HTTP POST or MCP check_delivery.
 - [Status and schema](https://scanpay-ob3w.onrender.com/api/v1/trust/status) — check ready before signing. Use one fresh random order_id per batch.
 - [Synthetic request and response](https://misterio070.github.io/scanpay-landing/delivery-example.json)

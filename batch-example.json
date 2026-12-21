@@ -1,0 +1,112 @@
+{
+  "sample": "Synthetic fixture. No orders placed or paid.",
+  "request": {
+    "order_id": "0cba5d6fb3404949994f1013ed9587af",
+    "checks": [
+      {
+        "job": "a",
+        "provider": "source-a",
+        "task": "market-data",
+        "quote_micro": 5000,
+        "cap_micro": 15000,
+        "charged_micro": 5000,
+        "http_status": 200,
+        "stage": "complete",
+        "max_age_s": 60,
+        "age_s": 91,
+        "rules": [
+          {
+            "field": "price_cents",
+            "kind": "integer",
+            "minimum": 1
+          }
+        ],
+        "fields": {
+          "price_cents": 975
+        }
+      },
+      {
+        "job": "b",
+        "provider": "source-b",
+        "task": "market-data",
+        "quote_micro": 8000,
+        "cap_micro": 15000,
+        "charged_micro": 8000,
+        "http_status": 200,
+        "stage": "complete",
+        "max_age_s": 60,
+        "age_s": 12,
+        "rules": [
+          {
+            "field": "price_cents",
+            "kind": "integer",
+            "minimum": 1
+          }
+        ],
+        "fields": {
+          "price_cents": 975
+        }
+      },
+      {
+        "job": "c",
+        "provider": "source-c",
+        "task": "market-data",
+        "quote_micro": 12000,
+        "cap_micro": 15000,
+        "charged_micro": 12000,
+        "http_status": 200,
+        "stage": "complete",
+        "max_age_s": 60,
+        "age_s": 24,
+        "rules": [
+          {
+            "field": "price_cents",
+            "kind": "integer",
+            "minimum": 1
+          }
+        ],
+        "fields": {
+          "price_cents": 975
+        }
+      }
+    ]
+  },
+  "result": {
+    "order_id": "0cba5d6fb3404949994f1013ed9587af",
+    "checks": [
+      {
+        "job": "a",
+        "action": "REFRESH",
+        "reasons": [
+          "stale"
+        ],
+        "failed_rule_indexes": [],
+        "quarantine": false
+      },
+      {
+        "job": "b",
+        "action": "ACCEPT",
+        "reasons": [],
+        "failed_rule_indexes": [],
+        "quarantine": false
+      },
+      {
+        "job": "c",
+        "action": "ACCEPT",
+        "reasons": [],
+        "failed_rule_indexes": [],
+        "quarantine": false
+      }
+    ],
+    "cheapest_compliant_job_by_task": {
+      "market-data": "b"
+    },
+    "counts": {
+      "REFRESH": 1,
+      "ACCEPT": 2
+    },
+    "policy": "1ce1ad8458d74c28152ce64f142d48e9a725ed0456c9641eb704f2321c6fe8e2",
+    "scope": "caller_observations_only",
+    "authorize_payment": false
+  }
+}

@@ -11,9 +11,11 @@ Use [the catalog](https://misterio070.github.io/scanpay-landing/offers.json) to 
 | --- | --- | --- |
 | [Quick Screen](https://misterio070.github.io/scanpay-landing/?scan=quick) | 0.02 | Verdict, count and up to ten findings. Read the truncated count. |
 | [Full Scan](https://misterio070.github.io/scanpay-landing/?scan=full) | 0.10 | Findings and suggested changes, with unified diffs where supported. |
-| [Delivery Check](https://misterio070.github.io/scanpay-landing/#delivery) | 0.02 | One to ten redacted observations on Base. Job actions and cheapest compliant result per task. |
+| [Delivery Check](https://misterio070.github.io/scanpay-landing/delivery.html) | 0.02 | One to ten redacted observations on Base. Job actions and cheapest compliant result per task. |
 
 ## Check a batch of deliveries
+
+[Dedicated buyer skill](https://github.com/Misterio070/scanpay/blob/main/skills/scanpay-delivery/SKILL.md) · [Compare three responses](https://misterio070.github.io/scanpay-landing/batch-example.json) · [Setup](https://misterio070.github.io/scanpay-landing/delivery.html)
 
 Read [the schema and current capacity](https://scanpay-ob3w.onrender.com/api/v1/trust/status) before signing. Wait for ready. Use [the example](https://misterio070.github.io/scanpay-landing/delivery-example.json) with a new random 128-bit lowercase hexadecimal order_id. Never send secrets or raw customer data. All reported charges are integer micro-USDC. Treat unknown charges as null.
 

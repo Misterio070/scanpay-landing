@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScanPay · Check API results for stale data and overcharges</title>
+<meta name="description" content="Check up to ten API results for 0.02 USDC on Base. Review code separately through Quick Screen or Full Scan. Agents can use HTTP or MCP.">
+<meta name="referrer" content="no-referrer">
+<link rel="alternate" type="text/plain" href="https://scanpay-ob3w.onrender.com/llms.txt" title="Agent documentation">
+<link rel="alternate" type="application/json" href="offers.json" title="ScanPay offers and request examples">
+<link rel="service-desc" type="application/vnd.oai.openapi+json" href="scanpay.openapi.json">
+<link rel="canonical" href="https://misterio070.github.io/scanpay-landing/delivery.html">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "name": "ScanPay Delivery Check", "url": "https://misterio070.github.io/scanpay-landing/delivery.html", "description": "Check 1\u201310 redacted API deliveries against charges, expected fields, freshness and instruction patterns. Compare providers for the same task. Caller evidence only. 0.02 USDC per batch on Base.", "documentation": "https://misterio070.github.io/scanpay-landing/SKILL.md", "provider": {"@type": "Organization", "name": "ScanPay"}}</script>
+<style>
+.tiers{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px}
+.tiers button{font-size:14px;padding:9px 13px}
+.tiers [aria-pressed=true]{color:var(--green);background:#192d21;border-color:var(--green)}
+#agent-copy{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:18px}
+#agent-copy a{font-size:14px}
+#deliver{min-height:50px;font-size:16px}
+.hero #quote{font-size:14px}
+
+:root{color-scheme:dark;--ink:#f3f6f2;--dim:#b3c0bf;--green:#bbf58f;--line:#344342;--slate:#152221;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:#0b1414;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header,footer{width:min(1100px,90%);margin:auto}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}header{padding:25px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.7px;font-weight:700}.brand svg{width:27px;height:27px}
+a{color:var(--green);text-underline-offset:4px}nav a,footer a{color:var(--dim);font-size:14px;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,p{margin:0}h1,h2{font-weight:650;line-height:1.07;letter-spacing:-.052em}h1{font-size:clamp(40px,5.6vw,74px);margin:15px 0 23px}h2{font-size:clamp(28px,3.1vw,40px);margin-bottom:14px}
+p,ol,footer{color:var(--dim)}.tag,code,pre,.mono{font-family:var(--mono)}.tag{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--green)}
+.hero,.guide{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(24px,6vw,74px);padding:clamp(40px,7vw,82px) 0}
+.hero>*,.guide>*{min-width:0}.hero p{font-size:18px;max-width:520px}.hero .price{color:var(--ink);font-size:20px;font-weight:650;margin:25px 0 14px}.price span{font-weight:400;color:var(--dim);font-size:15px}
+button,.button{display:inline-flex;border-radius:8px;border:1px solid var(--line);color:var(--ink);cursor:pointer;text-decoration:none;align-items:center;background:none;font:inherit;font-weight:600;padding:11px 18px}
+button:hover,.button:hover{border-color:var(--green);text-decoration:none}button:disabled{opacity:.65;cursor:progress}.primary{background:var(--green);color:#112412;border-color:var(--green)}.actions{display:flex;gap:10px;flex-wrap:wrap}
+:focus-visible{outline:3px solid #84dcff;outline-offset:4px}
+#quote{font-size:14px;margin-top:12px;min-height:44px}.panel{border:1px solid var(--line);border-radius:15px;background:var(--slate);padding:clamp(18px,2.5vw,30px)}
+.panel .row{border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:16px}.high{color:#ffd09c}.panel h3{font-size:22px;line-height:1.25;letter-spacing:-.03em;margin:12px 0}
+.mono,.small,footer{font-size:14px}.panel p+p{margin-top:18px}.guide{border-top:1px solid var(--line);grid-template-columns:1fr 1.18fr;align-items:start}.guide p{margin-bottom:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#091212;color:#cdecc1;padding:16px;border-radius:8px;font-size:14px;line-height:1.6}
+ol{padding-left:22px}li{padding-left:5px;margin-bottom:10px}li::marker{color:var(--green)}strong{color:var(--ink)}
+footer{padding:26px 0 42px;border-top:1px solid var(--line)}.copy{font-size:13px;padding:6px 12px}
+@media(max-width:790px){.hero,.guide{grid-template-columns:1fr}header nav{gap:12px}header{padding:16px 0}.panel .row{gap:8px}.hero p{font-size:16px}.hero .price span{display:block}.hero h1{max-width:520px}}
+table{border-collapse:collapse;width:100%;font-size:14px;color:var(--ink);margin-bottom:18px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:13px 3px;border-bottom:1px solid var(--line)}th{color:var(--dim);font-weight:500}
+.good,output{color:var(--green)}.highlight{background:#22382d}output{display:block;font:600 22px var(--mono);margin:14px 0}
+h1{font-size:clamp(38px,5vw,64px)}code{overflow-wrap:anywhere}input{width:100%;accent-color:var(--green);margin:18px 0}
+.hero{align-items:start}.guide{grid-template-columns:1fr 1fr}.dim{font-size:14px;color:var(--dim)}.guide h2{margin-bottom:20px}
+@media(max-width:790px){.guide{grid-template-columns:1fr}}@media(max-width:390px){td,th{font-size:12px;padding:10px 2px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 30 30" fill="none" stroke="#bbf58f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10V4h7m10 0h7v6m0 10v6h-7m-10 0H3v-6M8 15l5 5 9-10"/></svg>ScanPay</div>
+<nav aria-label="Documentation"><a href="https://scanpay-ob3w.onrender.com/docs">API docs</a><a href="SKILL.md">For agents</a><a href="./">Code scans</a><a href="https://github.com/Misterio070/scanpay">GitHub</a></nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="tag">Delivery Check &nbsp; / &nbsp; x402 · Base</div>
+<h1>Which API result can your agent use?</h1>
+<p>Check timestamps, required fields and charges. Pick the lowest price among results that meet the same rules.</p>
+<p class="price">0.02 USDC <span>per batch of 1–10 results</span></p>
+<div class="actions"><a href="#connect" class="button primary">Connect your agent ↓</a><button type="button" id="check">Check live price</button></div>
+<p role="status" id="quote">Read-only check. No wallet, payment or job data.</p>
+</div>
+<div class="panel">
+<div class="row"><span class="tag">Example · three quotes</span><span class="mono">Max age 60 s</span></div>
+<table aria-label="Example market data responses with the same field requirements">
+<thead><tr><th>Source</th><th>Age</th><th>USDC</th><th>Decision</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>91 s</td><td>0.005</td><td class="high">Refresh</td></tr>
+<tr class="highlight"><td>B</td><td>12 s</td><td>0.008</td><td class="good">Accept ✓</td></tr>
+<tr><td>C</td><td>24 s</td><td>0.012</td><td>Accept</td></tr>
+</tbody></table>
+<h3>Use result B</h3>
+<p>A is too old. B and C both pass, and B costs less. All three charges matched their quotes.</p>
+<p class="small">Synthetic inputs. This check evaluates the evidence supplied by the caller. It cannot prove a price is true or a charge settled.</p>
+<p><a href="batch-example.json">See the request and result ↗</a></p>
+</div>
+</section>
+<section class="guide" id="connect">
+<div>
+<h2>Connect once</h2>
+<p>Give your agent the <a href="https://github.com/Misterio070/scanpay/blob/main/skills/scanpay-delivery/SKILL.md">buyer instructions</a> or install the skill in a supported client.</p>
+<pre id="cli">npx skills add Misterio070/scanpay --skill scanpay-delivery</pre>
+<div class="actions"><button class="primary copy" type="button" data-copy="cli">Copy install command</button><a href="https://github.com/Misterio070/scanpay/blob/main/skills/scanpay-delivery/SKILL.md">Inspect skill ↗</a></div>
+<p class="small" role="status" id="copy-cli"></p>
+<p class="small">Installation grants no spending permission. Use your existing x402 v2 client with an approved budget. Never paste keys into a website or chat.</p>
+<p><a href="https://github.com/Misterio070/scanpay/blob/main/examples/delivery_agent.py">Python adapter</a> · <a href="scanpay.openapi.json">OpenAPI</a> · <a href="https://scanpay-ob3w.onrender.com/api/v1/trust/status">Schema and capacity</a></p>
+</div>
+<div class="panel">
+<div class="row"><label for="count" class="tag">Results per batch</label><strong id="n">10</strong></div>
+<input id="count" type="range" min="1" max="10" value="10" step="1">
+<output for="count" id="rate">0.002 USDC per result</output>
+<p>Each batch costs 0.02 USDC in total. Group up to ten completed jobs when the expected value of catching bad data justifies the fee.</p>
+<p class="small">No subscription. The charge covers the check only. Your upstream services may charge separately.</p>
+</div>
+</section>
+<section class="guide">
+<div>
+<h2>Run after each batch</h2>
+<ol><li>Check capacity. Submit only redacted observations with a fresh order ID. Use the same rules for comparable data.</li>
+<li>Match the exact price, asset, network, recipient and endpoint to your spending policy before signing once.</li>
+<li>Keep the receipt. Return only accepted jobs. Hold uncertain charges for reconciliation.</li></ol>
+<p><a href="https://github.com/Misterio070/scanpay/blob/main/docs/delivery-check.md">Integration and recovery ↗</a></p>
+</div>
+<div class="panel"><div class="row"><span class="tag">Read-only HTTP quote</span><button type="button" class="copy" data-copy="cmd">Copy request</button></div>
+<pre id="cmd">curl -i https://scanpay-ob3w.onrender.com/api/v1/trust/check</pre>
+<p class="small" id="copy-cmd" role="status">Expect HTTP 402 with payment terms. This command cannot pay.</p>
+<p class="small">For MCP use <code>check_delivery</code> at <code>https://scanpay-ob3w.onrender.com/mcp</code>. If a paid response is lost, keep the original proof and do not pay again. Recovery needs the original server reservation.</p>
+</div></section></main><footer><span>ScanPay · Agent services</span><nav aria-label="Service"><a href="https://scanpay-ob3w.onrender.com/api/v1/health">Health</a><a href="https://scanpay-ob3w.onrender.com/.well-known/mcp.json">MCP</a><a href="https://scanpay-ob3w.onrender.com/api/v1/products">Catalog</a></nav></footer>
+<script>
+const el=id=>document.getElementById(id)
+el('count').oninput=()=>{
+  const n=Number(el('count').value)
+  el('n').textContent=n
+  const exact=20000%n===0
+  el('rate').textContent=(exact?'':'≈ ')+Number((0.02/n).toFixed(6))+' USDC per result'
+}
+document.querySelectorAll('[data-copy]').forEach(button=>button.onclick=async()=>{
+  const id=button.dataset.copy, field=el(id), status=el('copy-'+id)
+  try{await navigator.clipboard.writeText(field.textContent);status.textContent='Copied. No payment initiated.'}
+  catch{const r=document.createRange();r.selectNodeContents(field);getSelection().removeAllRanges();getSelection().addRange(r);status.textContent='Selected. Use your copy shortcut.'}
+})
+el('check').onclick=async()=>{
+  const url='https://scanpay-ob3w.onrender.com/api/v1/trust/', out=el('quote')
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),60000)
+  const opts={signal:controller.signal,credentials:'omit',cache:'no-store',redirect:'error'}
+  el('check').disabled=true
+  out.textContent='Checking live terms and capacity…'
+  try{
+    const [s,q]=await Promise.all([fetch(url+'status',opts),fetch(url+'check',opts)])
+    if(!s.ok||q.status!==402)throw Error()
+    const status=await s.json(), terms=await q.json(), a=terms.accepts[0]
+    if(terms.x402Version!==2||terms.resource.url!==url+'check'||terms.accepts.length!==1||
+      a.network!=='eip155:8453'||a.scheme!=='exact'||a.amount!=='20000'||
+      a.asset.toLowerCase()!=='0x833589fcd6edb6e08f4c7c32d4f71b54bda02913'||
+      a.payTo.toLowerCase()!=='0xb295e606f38c363b476fc546c27226b5fbcaaefa')throw Error()
+    out.textContent=status.ready===true&&status.enabled===true&&status.capacity.available>0?
+      'Ready · 0.02 USDC per batch on Base. No payment made.':'0.02 USDC per batch. Capacity is on hold. Wait before signing.'
+  }catch{out.textContent='Live terms could not be verified. Do not sign. Check the status link below.'}
+  finally{clearTimeout(timer);el('check').disabled=false}
+}
+</script></body></html>

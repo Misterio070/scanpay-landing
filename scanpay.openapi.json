@@ -239,6 +239,122 @@
                   "type": "string"
                 }
               }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{32}$"
+                    },
+                    "checks": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 10,
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "job",
+                          "action",
+                          "reasons",
+                          "failed_rule_indexes",
+                          "quarantine"
+                        ],
+                        "properties": {
+                          "job": {
+                            "type": "string"
+                          },
+                          "action": {
+                            "type": "string",
+                            "enum": [
+                              "ACCEPT",
+                              "REFRESH",
+                              "RECONCILE",
+                              "QUARANTINE",
+                              "REJECT",
+                              "WAIT"
+                            ]
+                          },
+                          "reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "failed_rule_indexes": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer"
+                            }
+                          },
+                          "quarantine": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    },
+                    "counts": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer"
+                      }
+                    },
+                    "cheapest_compliant_job_by_task": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "policy": {
+                      "type": "string"
+                    },
+                    "scope": {
+                      "type": "string",
+                      "enum": [
+                        "caller_observations_only"
+                      ]
+                    },
+                    "authorize_payment": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    }
+                  },
+                  "required": [
+                    "order_id",
+                    "checks",
+                    "counts",
+                    "cheapest_compliant_job_by_task",
+                    "policy",
+                    "scope",
+                    "authorize_payment"
+                  ]
+                },
+                "example": {
+                  "order_id": "5e00e748ada44ec8b18ab275092054bc",
+                  "checks": [
+                    {
+                      "job": "a",
+                      "action": "REFRESH",
+                      "reasons": [
+                        "stale"
+                      ],
+                      "failed_rule_indexes": [],
+                      "quarantine": false
+                    }
+                  ],
+                  "cheapest_compliant_job_by_task": {},
+                  "counts": {
+                    "REFRESH": 1
+                  },
+                  "policy": "1ce1ad8458d74c28152ce64f142d48e9a725ed0456c9641eb704f2321c6fe8e2",
+                  "scope": "caller_observations_only",
+                  "authorize_payment": false
+                }
+              }
             }
           }
         },
@@ -328,7 +444,8 @@
             "currency": "USD",
             "amount": "0.02"
           }
-        }
+        },
+        "summary": "Check API responses for stale data, missing fields and overcharges"
       }
     }
   },

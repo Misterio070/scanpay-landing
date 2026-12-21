@@ -10,6 +10,7 @@
 <link rel="alternate" type="application/json" href="offers.json" title="ScanPay offers and request examples">
 <link rel="service-desc" type="application/vnd.oai.openapi+json" href="scanpay.openapi.json">
 <link rel="canonical" href="https://misterio070.github.io/scanpay-landing/">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "name": "ScanPay Delivery Check", "url": "https://misterio070.github.io/scanpay-landing/#delivery", "documentation": "https://github.com/Misterio070/scanpay/blob/main/docs/delivery-check.md", "description": "Check 1–10 redacted API deliveries against charges, expected fields, freshness and instruction patterns. Compare providers for the same task. Caller evidence only. 0.02 USDC per batch on Base."}</script>
 <style>
 .tiers{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px}
@@ -62,7 +63,7 @@ footer{padding:26px 0 42px;border-top:1px solid var(--line)}.copy{font-size:13px
 <div class="actions"><button id="get" class="primary" type="button">Check live price</button><a class="button" href="#request">Get the request ↓</a></div>
 <p id="quote" role="status">A price check sends no code and makes no payment.</p>
 <noscript><a href="https://scanpay-ob3w.onrender.com/api/v1/scan/quick">Read the HTTP 402 quote directly</a></noscript>
-<div id="agent-copy"><a href="#delivery">Check API results ↓</a><a href="offers.json">Agent offers ↗</a><a href="scanpay.openapi.json">OpenAPI ↗</a><a href="SKILL.md">Integration guide ↗</a></div>
+<div id="agent-copy"><a href="#delivery">Check API results ↓</a><a href="delivery.html">Set up Delivery Check ↗</a><a href="offers.json">Agent offers ↗</a><a href="scanpay.openapi.json">OpenAPI ↗</a><a href="SKILL.md">Integration guide ↗</a></div>
 </div>
 <aside class="panel" aria-label="Example finding">
 <div class="row"><span class="tag">Example finding</span><span class="mono high">HIGH</span></div>
@@ -78,9 +79,9 @@ footer{padding:26px 0 42px;border-top:1px solid var(--line)}.copy{font-size:13px
 <p class="tag">For buying and selling agents</p>
 <h2 id="delivery-title">Did the API deliver?</h2>
 <p>Send up to ten redacted results. Compare the price paid with the quote, flag missing or outdated data and choose the cheapest result that meets your rules.</p>
-<p><strong>0.02 USDC per batch · Base only</strong></p>
+<p><strong>0.02 USDC per batch · 0.002 each at ten · Base</strong></p>
 <p class="small">Automated through HTTP or MCP. Checks rely on the observations you supply. Keep sensitive data out of requests.</p>
-<div class="actions"><a class="button primary" href="https://scanpay-ob3w.onrender.com/api/v1/trust/status">Schema and capacity</a><a class="button" href="https://scanpay-ob3w.onrender.com/api/v1/trust/check">Get x402 terms</a></div>
+<div class="actions"><a class="button primary" href="delivery.html">Set up your agent →</a><a class="button" href="https://scanpay-ob3w.onrender.com/api/v1/trust/check">Get x402 terms</a></div>
 </div>
 <div class="panel">
 <div class="row"><span class="tag">Example · market data</span><span class="mono high">REFRESH</span></div>
