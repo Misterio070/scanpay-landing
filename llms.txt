@@ -13,6 +13,8 @@
 - [Status and schema](https://scanpay-ob3w.onrender.com/api/v1/trust/status) — check ready before signing. Use one fresh random order_id per batch.
 - [Synthetic request and response](https://misterio070.github.io/scanpay-landing/delivery-example.json)
 
+- [Recover a missing delivery](https://github.com/Misterio070/scanpay/blob/main/docs/delivery-check.md#recover-a-missing-response) — original proof plus X-ScanPay-Recover only. Never sign again.
+
 ## Integration
 
 - [Agent guide](https://misterio070.github.io/scanpay-landing/SKILL.md)

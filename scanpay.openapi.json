@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ScanPay checks for agents",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "Code checks and delivery checks. GET returns pricing. Use a buyer-authorized x402 v2 payment for fulfilment."
   },
   "servers": [
@@ -90,6 +90,19 @@
           "422": {
             "description": "Invalid input"
           }
+        },
+        "security": [],
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.02"
+          }
         }
       }
     },
@@ -171,6 +184,19 @@
           },
           "422": {
             "description": "Invalid input"
+          }
+        },
+        "security": [],
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.10"
           }
         }
       }
@@ -288,6 +314,19 @@
           "extra": {
             "name": "USD Coin",
             "version": "2"
+          }
+        },
+        "security": [],
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.02"
           }
         }
       }

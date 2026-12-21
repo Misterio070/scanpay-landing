@@ -19,6 +19,10 @@ Read [the schema and current capacity](https://scanpay-ob3w.onrender.com/api/v1/
 
 Use MCP check_delivery or POST https://scanpay-ob3w.onrender.com/api/v1/trust/check with the agent's existing x402 v2 transport. Require the exact approved recipient, 20,000 units of native Base USDC on eip155:8453 and the intended HTTPS resource. Keep the receipt privately. Never authorize a new payment for a lost reply. Retry only the identical request with its original proof. Treat a pending response as unresolved. A result measures supplied facts only. [Read the integration details](https://github.com/Misterio070/scanpay/blob/main/docs/delivery-check.md).
 
+## Recover a missing Delivery Check reply
+
+Only use the original body and proof for the reserved order. Use POST https://scanpay-ob3w.onrender.com/api/v1/trust/check/recover with PAYMENT-SIGNATURE and X-ScanPay-Recover containing the finalized Base transaction hash. The original proof retains its /check resource. Disable automatic payment and redirects. For MCP use the same check_delivery arguments with both x402/payment and scanpay/recover in params._meta. An unresolved result must not trigger another charge. A reservation lost to database replacement cannot be reconstructed from a transfer alone.
+
 ## Check code scan prices without a wallet
 
 Use either GET below. A normal quote returns HTTP 402. Neither request sends code.

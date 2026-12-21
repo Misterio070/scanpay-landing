@@ -88,7 +88,16 @@
         ]
       },
       "details": "https://misterio070.github.io/scanpay-landing/#delivery",
-      "mcp_tool": "check_delivery"
+      "mcp_tool": "check_delivery",
+      "recovery": {
+        "url": "https://scanpay-ob3w.onrender.com/api/v1/trust/check/recover",
+        "method": "POST",
+        "original_payment_required": true,
+        "same_batch_required": true,
+        "tx_header": "X-ScanPay-Recover",
+        "mcp_meta": "scanpay/recover",
+        "can_settle": false
+      }
     }
   ],
   "terms": "Verify the live 402, exact resource, asset, recipient and amount before authorization. No automatic payment, upgrade or replay. Use only sanitized code you may share. Product network restrictions apply. Delivery Check requires redacted fields and a fresh random order_id per batch."

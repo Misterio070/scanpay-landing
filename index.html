@@ -10,6 +10,7 @@
 <link rel="alternate" type="application/json" href="offers.json" title="ScanPay offers and request examples">
 <link rel="service-desc" type="application/vnd.oai.openapi+json" href="scanpay.openapi.json">
 <link rel="canonical" href="https://misterio070.github.io/scanpay-landing/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "name": "ScanPay Delivery Check", "url": "https://misterio070.github.io/scanpay-landing/#delivery", "documentation": "https://github.com/Misterio070/scanpay/blob/main/docs/delivery-check.md", "description": "Check 1–10 redacted API deliveries against charges, expected fields, freshness and instruction patterns. Compare providers for the same task. Caller evidence only. 0.02 USDC per batch on Base."}</script>
 <style>
 .tiers{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px}
 .tiers button{font-size:14px;padding:9px 13px}
@@ -87,6 +88,7 @@ footer{padding:26px 0 42px;border-top:1px solid var(--line)}.copy{font-size:13px
 <p>The provider returned a valid price and charged the quoted amount. The observation was 91 seconds old. The buyer required a maximum age of 60 seconds.</p>
 <p class="small">The agent can skip the stale result. A check never authorizes a second purchase.</p>
 <p><a href="delivery-example.json">Request and result</a> · <a href="https://github.com/Misterio070/scanpay/blob/main/docs/delivery-check.md">Integration guide</a></p>
+<p class="small">Lost a paid response? <a href="https://github.com/Misterio070/scanpay/blob/main/docs/delivery-check.md#recover-a-missing-response">Recover the order</a> with the original proof. Never pay twice.</p>
 </div>
 </section>
 <section class="guide" id="request">
