@@ -46,7 +46,50 @@
         "language": "python"
       },
       "details": "https://misterio070.github.io/scanpay-landing/?scan=full"
+    },
+    {
+      "id": "delivery-check",
+      "name": "Delivery Check",
+      "price_usdc": "0.02",
+      "amount_atomic": "20000",
+      "networks": [
+        "eip155:8453"
+      ],
+      "method": "POST",
+      "url": "https://scanpay-ob3w.onrender.com/api/v1/trust/check",
+      "quote_method": "GET",
+      "status": "https://scanpay-ob3w.onrender.com/api/v1/trust/status",
+      "delivery": "Check 1–10 redacted API deliveries against charges, expected fields, freshness and instruction patterns. Compare providers for the same task. Caller evidence only. 0.02 USDC per batch on Base.",
+      "example": {
+        "order_id": "5e00e748ada44ec8b18ab275092054bc",
+        "checks": [
+          {
+            "job": "a",
+            "provider": "vendor1",
+            "task": "market-data",
+            "quote_micro": 5000,
+            "cap_micro": 6000,
+            "charged_micro": 5000,
+            "http_status": 200,
+            "stage": "complete",
+            "max_age_s": 60,
+            "age_s": 91,
+            "rules": [
+              {
+                "field": "price_cents",
+                "kind": "integer",
+                "minimum": 1
+              }
+            ],
+            "fields": {
+              "price_cents": 975
+            }
+          }
+        ]
+      },
+      "details": "https://misterio070.github.io/scanpay-landing/#delivery",
+      "mcp_tool": "check_delivery"
     }
   ],
-  "terms": "Verify the live 402, exact resource, asset, recipient and amount before authorization. No automatic payment, upgrade or replay. Use only sanitized code you may share."
+  "terms": "Verify the live 402, exact resource, asset, recipient and amount before authorization. No automatic payment, upgrade or replay. Use only sanitized code you may share. Product network restrictions apply. Delivery Check requires redacted fields and a fresh random order_id per batch."
 }

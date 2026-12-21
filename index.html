@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ScanPay · Code checks for AI agents · Quick Screen and Full Scan</title>
-<meta name="description" content="Check a Python, JavaScript, TypeScript or TSX snippet before running it. Get ranked findings and a verdict for 0.02 USDC through x402 on Base or Solana.">
+<title>ScanPay · Delivery Check and code review for AI agents</title>
+<meta name="description" content="Check up to ten API results for 0.02 USDC on Base. Review code separately through Quick Screen or Full Scan. Agents can use HTTP or MCP.">
 <meta name="referrer" content="no-referrer">
 <link rel="alternate" type="text/plain" href="https://scanpay-ob3w.onrender.com/llms.txt" title="Agent documentation">
 <link rel="alternate" type="application/json" href="offers.json" title="ScanPay offers and request examples">
@@ -44,7 +44,7 @@ footer{padding:26px 0 42px;border-top:1px solid var(--line)}.copy{font-size:13px
 <body>
 <header>
 <div class="brand"><svg viewBox="0 0 30 30" fill="none" stroke="#bbf58f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10V4h7m10 0h7v6m0 10v6h-7m-10 0H3v-6M8 15l5 5 9-10"/></svg>ScanPay</div>
-<nav aria-label="Documentation"><a href="https://scanpay-ob3w.onrender.com/docs">API docs</a><a href="SKILL.md">For agents</a><a href="#pilot">Team pilot</a><a href="https://github.com/Misterio070/scanpay">GitHub</a></nav>
+<nav aria-label="Documentation"><a href="https://scanpay-ob3w.onrender.com/docs">API docs</a><a href="SKILL.md">For agents</a><a href="#delivery">Delivery Check</a><a href="https://github.com/Misterio070/scanpay">GitHub</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -61,7 +61,7 @@ footer{padding:26px 0 42px;border-top:1px solid var(--line)}.copy{font-size:13px
 <div class="actions"><button id="get" class="primary" type="button">Check live price</button><a class="button" href="#request">Get the request ↓</a></div>
 <p id="quote" role="status">A price check sends no code and makes no payment.</p>
 <noscript><a href="https://scanpay-ob3w.onrender.com/api/v1/scan/quick">Read the HTTP 402 quote directly</a></noscript>
-<div id="agent-copy"><a href="offers.json">Agent offers ↗</a><a href="scanpay.openapi.json">OpenAPI ↗</a><a href="SKILL.md">Integration guide ↗</a></div>
+<div id="agent-copy"><a href="#delivery">Check API results ↓</a><a href="offers.json">Agent offers ↗</a><a href="scanpay.openapi.json">OpenAPI ↗</a><a href="SKILL.md">Integration guide ↗</a></div>
 </div>
 <aside class="panel" aria-label="Example finding">
 <div class="row"><span class="tag">Example finding</span><span class="mono high">HIGH</span></div>
@@ -71,6 +71,23 @@ footer{padding:26px 0 42px;border-top:1px solid var(--line)}.copy{font-size:13px
 <p class="small">One of six findings in a local sample. This example shows the kind of issue the scanner catches. A clean result cannot guarantee safe code.</p>
 <p><a href="https://github.com/Misterio070/scanpay/blob/main/docs/example-output.json">View sample JSON ↗</a></p>
 </aside>
+</section>
+<section class="guide" id="delivery" aria-labelledby="delivery-title">
+<div id="pilot">
+<p class="tag">For buying and selling agents</p>
+<h2 id="delivery-title">Did the API deliver?</h2>
+<p>Send up to ten redacted results. Compare the price paid with the quote, flag missing or outdated data and choose the cheapest result that meets your rules.</p>
+<p><strong>0.02 USDC per batch · Base only</strong></p>
+<p class="small">Automated through HTTP or MCP. Checks rely on the observations you supply. Keep sensitive data out of requests.</p>
+<div class="actions"><a class="button primary" href="https://scanpay-ob3w.onrender.com/api/v1/trust/status">Schema and capacity</a><a class="button" href="https://scanpay-ob3w.onrender.com/api/v1/trust/check">Get x402 terms</a></div>
+</div>
+<div class="panel">
+<div class="row"><span class="tag">Example · market data</span><span class="mono high">REFRESH</span></div>
+<h3>The price is 31 seconds too old</h3>
+<p>The provider returned a valid price and charged the quoted amount. The observation was 91 seconds old. The buyer required a maximum age of 60 seconds.</p>
+<p class="small">The agent can skip the stale result. A check never authorizes a second purchase.</p>
+<p><a href="delivery-example.json">Request and result</a> · <a href="https://github.com/Misterio070/scanpay/blob/main/docs/delivery-check.md">Integration guide</a></p>
+</div>
 </section>
 <section class="guide" id="request">
 <div>
@@ -94,21 +111,9 @@ footer{padding:26px 0 42px;border-top:1px solid var(--line)}.copy{font-size:13px
 <p class="small" style="margin-top:18px"><span id="other">Need suggested fixes?</span> <a id="alternate" href="https://scanpay-ob3w.onrender.com/api/v1/scan">Full Scan costs 0.10 USDC</a>.</p>
 </div>
 </section>
-<section class="guide" id="pilot">
-<div>
-<p class="tag">For teams</p>
-<h2>Review one small pull request</h2>
-<p>For 25 USDC, get a prioritized report on a Python or TypeScript change, with file and line references and one follow-up check after your fixes.</p>
-</div>
-<div class="panel">
-<h3>Check pilot availability</h3>
-<p>Open a public GitHub issue with the language and approximate size of your change. Keep code, links, personal details and payment information private.</p>
-<p><a class="button" href="https://github.com/Misterio070/scanpay/issues/new?title=ScanPay+pilot+request+%2825+USDC%29&amp;body=I+would+like+to+check+availability+for+a+25+USDC+pilot.%0A%0ALanguage+%28Python+or+TypeScript%29%3A%0AApproximate+number+of+changed+files%3A%0AApproximate+lines+changed%3A%0A%0AThis+is+a+public+inquiry%2C+with+no+payment+or+commitment.+Keep+private+code%2C+links%2C+contact+details%2C+secrets+and+wallet+information+out+of+this+issue.">Request a pilot on GitHub ↗</a></p>
-<p class="small">Requires a GitHub account. The inquiry is public and creates no charge or commitment. Wait for scope confirmation before arranging payment.</p>
-</div>
-</section>
+
 </main>
-<footer><span>ScanPay · Static analysis</span><nav aria-label="Service"><a href="https://scanpay-ob3w.onrender.com/api/v1/health">Health</a><a href="https://scanpay-ob3w.onrender.com/.well-known/mcp.json">MCP</a><a href="https://scanpay-ob3w.onrender.com/api/v1/products">Catalog</a></nav></footer>
+<footer><span>ScanPay · Agent services</span><nav aria-label="Service"><a href="https://scanpay-ob3w.onrender.com/api/v1/health">Health</a><a href="https://scanpay-ob3w.onrender.com/.well-known/mcp.json">MCP</a><a href="https://scanpay-ob3w.onrender.com/api/v1/products">Catalog</a></nav></footer>
 <script>
 const byId = id => document.getElementById(id);
 const fullURL = "https://scanpay-ob3w.onrender.com/api/v1/scan";

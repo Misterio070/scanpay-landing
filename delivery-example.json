@@ -1,0 +1,51 @@
+{
+  "sample": "offline fixture, no payment",
+  "request": {
+    "order_id": "5e00e748ada44ec8b18ab275092054bc",
+    "checks": [
+      {
+        "job": "a",
+        "provider": "vendor1",
+        "task": "market-data",
+        "quote_micro": 5000,
+        "cap_micro": 6000,
+        "charged_micro": 5000,
+        "http_status": 200,
+        "stage": "complete",
+        "max_age_s": 60,
+        "age_s": 91,
+        "rules": [
+          {
+            "field": "price_cents",
+            "kind": "integer",
+            "minimum": 1
+          }
+        ],
+        "fields": {
+          "price_cents": 975
+        }
+      }
+    ]
+  },
+  "result": {
+    "order_id": "5e00e748ada44ec8b18ab275092054bc",
+    "checks": [
+      {
+        "job": "a",
+        "action": "REFRESH",
+        "reasons": [
+          "stale"
+        ],
+        "failed_rule_indexes": [],
+        "quarantine": false
+      }
+    ],
+    "cheapest_compliant_job_by_task": {},
+    "counts": {
+      "REFRESH": 1
+    },
+    "policy": "1ce1ad8458d74c28152ce64f142d48e9a725ed0456c9641eb704f2321c6fe8e2",
+    "scope": "caller_observations_only",
+    "authorize_payment": false
+  }
+}

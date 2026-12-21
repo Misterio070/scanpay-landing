@@ -1,6 +1,6 @@
 ---
 name: scanpay-code-check
-description: Compare ScanPay Quick Screen and Full Scan for static review of a sanitized Python, JS, TS or TSX snippet. Fetch a price without sending code. A paid scan requires separate buyer approval.
+description: Check API deliveries against declared job requirements or compare ScanPay Quick Screen and Full Scan for static review of a sanitized Python, JS, TS or TSX snippet. Fetch a price without sending code. A paid scan requires separate buyer approval.
 ---
 
 # ScanPay for agents
@@ -11,8 +11,15 @@ Use [the catalog](https://misterio070.github.io/scanpay-landing/offers.json) to 
 | --- | --- | --- |
 | [Quick Screen](https://misterio070.github.io/scanpay-landing/?scan=quick) | 0.02 | Verdict, count and up to ten findings. Read the truncated count. |
 | [Full Scan](https://misterio070.github.io/scanpay-landing/?scan=full) | 0.10 | Findings and suggested changes, with unified diffs where supported. |
+| [Delivery Check](https://misterio070.github.io/scanpay-landing/#delivery) | 0.02 | One to ten redacted observations on Base. Job actions and cheapest compliant result per task. |
 
-## Check the price without a wallet
+## Check a batch of deliveries
+
+Read [the schema and current capacity](https://scanpay-ob3w.onrender.com/api/v1/trust/status) before signing. Wait for ready. Use [the example](https://misterio070.github.io/scanpay-landing/delivery-example.json) with a new random 128-bit lowercase hexadecimal order_id. Never send secrets or raw customer data. All reported charges are integer micro-USDC. Treat unknown charges as null.
+
+Use MCP check_delivery or POST https://scanpay-ob3w.onrender.com/api/v1/trust/check with the agent's existing x402 v2 transport. Require the exact approved recipient, 20,000 units of native Base USDC on eip155:8453 and the intended HTTPS resource. Keep the receipt privately. Never authorize a new payment for a lost reply. Retry only the identical request with its original proof. Treat a pending response as unresolved. A result measures supplied facts only. [Read the integration details](https://github.com/Misterio070/scanpay/blob/main/docs/delivery-check.md).
+
+## Check code scan prices without a wallet
 
 Use either GET below. A normal quote returns HTTP 402. Neither request sends code.
 

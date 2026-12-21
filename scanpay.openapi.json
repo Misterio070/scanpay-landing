@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "ScanPay code checks",
-    "version": "1.0.0",
-    "description": "Single snippet static analysis. GET returns pricing. POST requires separately authorized x402 payment for delivery."
+    "title": "ScanPay checks for agents",
+    "version": "1.1.0",
+    "description": "Code checks and delivery checks. GET returns pricing. Use a buyer-authorized x402 v2 payment for fulfilment."
   },
   "servers": [
     {
@@ -174,6 +174,123 @@
           }
         }
       }
+    },
+    "/api/v1/trust/check": {
+      "get": {
+        "operationId": "deliveryQuote",
+        "responses": {
+          "402": {
+            "description": "Base USDC exact",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "checkDelivery",
+        "description": "Check 1–10 redacted API deliveries against charges, expected fields, freshness and instruction patterns. Compare providers for the same task. Caller evidence only. 0.02 USDC per batch on Base.",
+        "responses": {
+          "402": {
+            "description": "Base USDC exact",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Job actions, failed checks and best compliant offers",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "order_id": "5e00e748ada44ec8b18ab275092054bc",
+                "checks": [
+                  {
+                    "job": "a",
+                    "provider": "vendor1",
+                    "task": "market-data",
+                    "quote_micro": 5000,
+                    "cap_micro": 6000,
+                    "charged_micro": 5000,
+                    "http_status": 200,
+                    "stage": "complete",
+                    "max_age_s": 60,
+                    "age_s": 91,
+                    "rules": [
+                      {
+                        "field": "price_cents",
+                        "kind": "integer",
+                        "minimum": 1
+                      }
+                    ],
+                    "fields": {
+                      "price_cents": 975
+                    }
+                  }
+                ]
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "order_id": {
+                    "description": "Fresh random 128-bit order id in lowercase hex. Keep on retry.",
+                    "pattern": "^[a-f0-9]{32}$",
+                    "title": "Order Id",
+                    "type": "string"
+                  },
+                  "checks": {
+                    "items": {
+                      "$ref": "#/components/schemas/TrustObservation"
+                    },
+                    "maxItems": 10,
+                    "minItems": 1,
+                    "title": "Checks",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "order_id",
+                  "checks"
+                ],
+                "title": "Batch",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "x-upgrade-meta": {
+          "protocol": "x402",
+          "version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb295E606F38C363b476FC546c27226B5fBcAAEFA",
+          "amount": "20000",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -200,6 +317,224 @@
             ]
           }
         }
+      },
+      "TrustObservation": {
+        "additionalProperties": false,
+        "properties": {
+          "job": {
+            "pattern": "^[a-zA-Z0-9_.-]{1,56}$",
+            "title": "Job",
+            "type": "string"
+          },
+          "provider": {
+            "pattern": "^[a-zA-Z0-9_.-]{1,56}$",
+            "title": "Provider",
+            "type": "string"
+          },
+          "task": {
+            "pattern": "^[a-zA-Z0-9_.-]{1,56}$",
+            "title": "Task",
+            "type": "string"
+          },
+          "quote_micro": {
+            "maximum": 1000000000000,
+            "minimum": 0,
+            "title": "Quote Micro",
+            "type": "integer"
+          },
+          "cap_micro": {
+            "maximum": 1000000000000,
+            "minimum": 0,
+            "title": "Cap Micro",
+            "type": "integer"
+          },
+          "charged_micro": {
+            "anyOf": [
+              {
+                "maximum": 1000000000000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Charged Micro"
+          },
+          "payment_ref": {
+            "anyOf": [
+              {
+                "pattern": "^[a-zA-Z0-9_.-]{1,56}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Payment Ref"
+          },
+          "http_status": {
+            "maximum": 599,
+            "minimum": 100,
+            "title": "Http Status",
+            "type": "integer"
+          },
+          "stage": {
+            "enum": [
+              "complete",
+              "pending",
+              "failed",
+              "unknown"
+            ],
+            "title": "Stage",
+            "type": "string"
+          },
+          "age_s": {
+            "anyOf": [
+              {
+                "maximum": 4294967295,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Age S"
+          },
+          "max_age_s": {
+            "anyOf": [
+              {
+                "maximum": 4294967295,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Age S"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/TrustRule"
+            },
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Rules",
+            "type": "array"
+          },
+          "fields": {
+            "maxProperties": 24,
+            "patternProperties": {
+              "^[a-zA-Z0-9_.-]{1,56}$": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "title": "Fields",
+            "type": "object"
+          }
+        },
+        "required": [
+          "job",
+          "provider",
+          "task",
+          "quote_micro",
+          "cap_micro",
+          "charged_micro",
+          "http_status",
+          "stage",
+          "rules"
+        ],
+        "title": "Observation",
+        "type": "object"
+      },
+      "TrustRule": {
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "pattern": "^[a-zA-Z0-9_.-]{1,56}$",
+            "title": "Field",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "integer",
+              "boolean",
+              "string"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "minimum": {
+            "anyOf": [
+              {
+                "maximum": 1000000000000,
+                "minimum": -1000000000000,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Minimum"
+          },
+          "maximum": {
+            "anyOf": [
+              {
+                "maximum": 1000000000000,
+                "minimum": -1000000000000,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Maximum"
+          },
+          "equals": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Equals"
+          }
+        },
+        "required": [
+          "field",
+          "kind"
+        ],
+        "title": "Rule",
+        "type": "object"
       }
     }
   }

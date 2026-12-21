@@ -1,12 +1,17 @@
 # ScanPay
 
-> Paid static review of one sanitized Python, JavaScript, TypeScript or TSX snippet through x402 v2. Check terms by GET without code or payment.
+> Paid API delivery checks and static review of one sanitized Python, JavaScript, TypeScript or TSX snippet through x402 v2. Check terms by GET without code or payment.
 
 ## Code checks
 
 - [Quick Screen](https://misterio070.github.io/scanpay-landing/?scan=quick) — 0.02 USDC per request, verdict and up to ten findings.
 - [Full Scan](https://misterio070.github.io/scanpay-landing/?scan=full) — 0.10 USDC per request, findings and supported remediation diffs.
-- [Team pilot](https://misterio070.github.io/scanpay-landing/#pilot) — 25 USDC subject to scope confirmation, public inquiry only. Never submit code or personal details in issues.
+
+## Delivery Check
+
+- [Check API results](https://scanpay-ob3w.onrender.com/api/v1/trust/check) — 0.02 USDC per 1–10 jobs on Base only. HTTP POST or MCP check_delivery.
+- [Status and schema](https://scanpay-ob3w.onrender.com/api/v1/trust/status) — check ready before signing. Use one fresh random order_id per batch.
+- [Synthetic request and response](https://misterio070.github.io/scanpay-landing/delivery-example.json)
 
 ## Integration
 
