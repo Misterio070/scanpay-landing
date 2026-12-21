@@ -9,6 +9,8 @@
 
 ## Delivery Check
 
+- [Independent MCP probe history](https://nohumans.directory/l/254f903c-6aa) — public price and protocol checks. See the purchase field separately.
+
 - [Connect a buyer agent](https://misterio070.github.io/scanpay-landing/delivery.html) — batch cost, worked example, signed request rules.
 - [Installable buyer skill](https://github.com/Misterio070/scanpay/blob/main/skills/scanpay-delivery/SKILL.md) — after API jobs finish, choose the cheapest result meeting a shared contract.
 

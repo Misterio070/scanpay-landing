@@ -63,6 +63,7 @@ h1{font-size:clamp(38px,5vw,64px)}code{overflow-wrap:anywhere}input{width:100%;a
 <p class="price">0.02 USDC <span>per batch of 1–10 results</span></p>
 <div class="actions"><a href="#connect" class="button primary">Connect your agent ↓</a><button type="button" id="check">Check live price</button></div>
 <p role="status" id="quote">Read-only check. No wallet, payment or job data.</p>
+<p class="small"><a href="https://nohumans.directory/l/254f903c-6aa">View independent price checks ↗</a></p>
 </div>
 <div class="panel">
 <div class="row"><span class="tag">Example · three quotes</span><span class="mono">Max age 60 s</span></div>
@@ -108,6 +109,19 @@ h1{font-size:clamp(38px,5vw,64px)}code{overflow-wrap:anywhere}input{width:100%;a
 <div class="panel"><div class="row"><span class="tag">Read-only HTTP quote</span><button type="button" class="copy" data-copy="cmd">Copy request</button></div>
 <pre id="cmd">curl -i https://scanpay-ob3w.onrender.com/api/v1/trust/check</pre>
 <p class="small" id="copy-cmd" role="status">Expect HTTP 402 with payment terms. This command cannot pay.</p>
+<details><summary>Already use MCP? Request terms</summary>
+<p class="small">Send this JSON through your connected MCP client with automatic payments disabled. Empty arguments return terms only.</p>
+<pre id="mcpquote">{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "check_delivery",
+    "arguments": {}
+  }
+}</pre>
+<button type="button" class="copy" data-copy="mcpquote">Copy MCP request</button>
+<p class="small" id="copy-mcpquote" role="status"></p></details>
 <p class="small">For MCP use <code>check_delivery</code> at <code>https://scanpay-ob3w.onrender.com/mcp</code>. If a paid response is lost, keep the original proof and do not pay again. Recovery needs the original server reservation.</p>
 </div></section></main><footer><span>ScanPay · Agent services</span><nav aria-label="Service"><a href="https://scanpay-ob3w.onrender.com/api/v1/health">Health</a><a href="https://scanpay-ob3w.onrender.com/.well-known/mcp.json">MCP</a><a href="https://scanpay-ob3w.onrender.com/api/v1/products">Catalog</a></nav></footer>
 <script>

@@ -99,7 +99,21 @@
         "can_settle": false
       },
       "buyer_skill": "https://github.com/Misterio070/scanpay/blob/main/skills/scanpay-delivery/SKILL.md",
-      "comparison_example": "https://misterio070.github.io/scanpay-landing/batch-example.json"
+      "comparison_example": "https://misterio070.github.io/scanpay-landing/batch-example.json",
+      "mcp": {
+        "endpoint": "https://scanpay-ob3w.onrender.com/mcp",
+        "tool": "check_delivery",
+        "terms_only": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "tools/call",
+          "params": {
+            "name": "check_delivery",
+            "arguments": {}
+          }
+        },
+        "external_probe_record": "https://api.nohumans.directory/v1/listings/254f903c-6aa"
+      }
     }
   ],
   "terms": "Verify the live 402, exact resource, asset, recipient and amount before authorization. No automatic payment, upgrade or replay. Use only sanitized code you may share. Product network restrictions apply. Delivery Check requires redacted fields and a fresh random order_id per batch."
