@@ -6,6 +6,7 @@
 
 - [Quick Screen](https://misterio070.github.io/scanpay-landing/?scan=quick) — 0.02 USDC per request, verdict and up to ten findings.
 - [Full Scan](https://misterio070.github.io/scanpay-landing/?scan=full) — 0.10 USDC per request, findings and supported remediation diffs.
+- [Full Scan response schema](https://misterio070.github.io/scanpay-landing/full-response.schema.json) — structured report validation only. Check settlement separately.
 
 ## Delivery Check
 

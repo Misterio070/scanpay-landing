@@ -38,6 +38,8 @@ curl -i https://scanpay-ob3w.onrender.com/api/v1/scan
 
 ## Deliver one authorized scan
 
+For Full Scan only, use the [response schema](https://misterio070.github.io/scanpay-landing/full-response.schema.json) or FullScanResponse in the OpenAPI file. Validate the response privately with a JSON Schema Draft 2020-12 validator. The legacy oracle_signature field is an unkeyed fingerprint. Verify settlement independently. A schema mismatch after payment calls for reconciliation. Do not pay again.
+
 1. Check permission to share the snippet. Exclude keys, identifying details, customer data and proprietary material. The only supported language values are python, javascript, typescript and tsx.
 2. Use an x402 v2 client. Start with an unsigned POST to the chosen URL with Content-Type application/json. A minimal example follows.
 

@@ -19,7 +19,7 @@ Use a fresh order ID per new purchase. Check capacity and the exact x402 v2 term
 ## Check code before running it
 
 - [Quick Screen](https://misterio070.github.io/scanpay-landing/?scan=quick) gives a verdict and up to ten findings for 0.02 USDC.
-- [Full Scan](https://misterio070.github.io/scanpay-landing/?scan=full) adds suggested fixes where supported for 0.10 USDC.
+- [Full Scan](https://misterio070.github.io/scanpay-landing/?scan=full) adds suggested fixes where supported for 0.10 USDC. Validate its [JSON structure](full-response.schema.json) locally. The legacy oracle_signature field is an unkeyed report fingerprint. Verify payment separately.
 - [Team review pilot](https://misterio070.github.io/scanpay-landing/pilot.html) covers one scoped Python or TypeScript pull request and one follow-up for 25 USDC. Request availability first.
 
 Never include customer data, private source, keys, wallet details or payment proofs in a public inquiry.

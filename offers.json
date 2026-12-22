@@ -45,7 +45,8 @@
         "source_code": "print(42)",
         "language": "python"
       },
-      "details": "https://misterio070.github.io/scanpay-landing/?scan=full"
+      "details": "https://misterio070.github.io/scanpay-landing/?scan=full",
+      "response_schema": "https://misterio070.github.io/scanpay-landing/full-response.schema.json"
     },
     {
       "id": "delivery-check",
