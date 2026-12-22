@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python &amp; TypeScript pull request review · ScanPay</title>
+<meta name="description" content="Ask about a 25 USDC review of one small Python or TypeScript pull request. Get prioritized findings, file and line references, and a follow-up check.">
+<meta property="og:title" content="Python &amp; TypeScript pull request review · ScanPay">
+<meta property="og:description" content="Ask about a 25 USDC review of one small Python or TypeScript pull request. Get prioritized findings, file and line references, and a follow-up check.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://misterio070.github.io/scanpay-landing/pilot.html">
+<meta name="twitter:card" content="summary">
+<meta name="referrer" content="no-referrer">
+<link rel="alternate" type="text/plain" href="https://scanpay-ob3w.onrender.com/llms.txt" title="Agent documentation">
+<link rel="alternate" type="application/json" href="offers.json" title="ScanPay offers and request examples">
+<link rel="service-desc" type="application/vnd.oai.openapi+json" href="scanpay.openapi.json">
+<link rel="canonical" href="https://misterio070.github.io/scanpay-landing/pilot.html">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "ScanPay team review pilot", "serviceType": "Static review of one small Python or TypeScript pull request", "url": "https://misterio070.github.io/scanpay-landing/pilot.html", "provider": {"@type": "Organization", "name": "ScanPay", "url": "https://misterio070.github.io/scanpay-landing/"}, "description": "Ask about availability for a scoped 25 USDC review and one follow-up check. A public inquiry does not place an order."}</script>
+<style>
+.tiers{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px}
+.tiers button{font-size:14px;padding:9px 13px}
+.tiers [aria-pressed=true]{color:var(--green);background:#192d21;border-color:var(--green)}
+#agent-copy{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:18px}
+#agent-copy a{font-size:14px}
+#deliver{min-height:50px;font-size:16px}
+.hero #quote{font-size:14px}
+
+:root{color-scheme:dark;--ink:#f3f6f2;--dim:#b3c0bf;--green:#bbf58f;--line:#344342;--slate:#152221;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:#0b1414;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header,footer{width:min(1100px,90%);margin:auto}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}header{padding:25px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.7px;font-weight:700}.brand svg{width:27px;height:27px}
+a{color:var(--green);text-underline-offset:4px}nav a,footer a{color:var(--dim);font-size:14px;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,p{margin:0}h1,h2{font-weight:650;line-height:1.07;letter-spacing:-.052em}h1{font-size:clamp(40px,5.6vw,74px);margin:15px 0 23px}h2{font-size:clamp(28px,3.1vw,40px);margin-bottom:14px}
+p,ol,footer{color:var(--dim)}.tag,code,pre,.mono{font-family:var(--mono)}.tag{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--green)}
+.hero,.guide{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(24px,6vw,74px);padding:clamp(40px,7vw,82px) 0}
+.hero>*,.guide>*{min-width:0}.hero p{font-size:18px;max-width:520px}.hero .price{color:var(--ink);font-size:20px;font-weight:650;margin:25px 0 14px}.price span{font-weight:400;color:var(--dim);font-size:15px}
+button,.button{display:inline-flex;border-radius:8px;border:1px solid var(--line);color:var(--ink);cursor:pointer;text-decoration:none;align-items:center;background:none;font:inherit;font-weight:600;padding:11px 18px}
+button:hover,.button:hover{border-color:var(--green);text-decoration:none}button:disabled{opacity:.65;cursor:progress}.primary{background:var(--green);color:#112412;border-color:var(--green)}.actions{display:flex;gap:10px;flex-wrap:wrap}
+:focus-visible{outline:3px solid #84dcff;outline-offset:4px}
+#quote{font-size:14px;margin-top:12px;min-height:44px}.panel{border:1px solid var(--line);border-radius:15px;background:var(--slate);padding:clamp(18px,2.5vw,30px)}
+.panel .row{border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:16px}.high{color:#ffd09c}.panel h3{font-size:22px;line-height:1.25;letter-spacing:-.03em;margin:12px 0}
+.mono,.small,footer{font-size:14px}.panel p+p{margin-top:18px}.guide{border-top:1px solid var(--line);grid-template-columns:1fr 1.18fr;align-items:start}.guide p{margin-bottom:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#091212;color:#cdecc1;padding:16px;border-radius:8px;font-size:14px;line-height:1.6}
+ol{padding-left:22px}li{padding-left:5px;margin-bottom:10px}li::marker{color:var(--green)}strong{color:var(--ink)}
+footer{padding:26px 0 42px;border-top:1px solid var(--line)}.copy{font-size:13px;padding:6px 12px}
+@media(max-width:790px){.hero,.guide{grid-template-columns:1fr}header nav{gap:12px}header{padding:16px 0}.panel .row{gap:8px}.hero p{font-size:16px}.hero .price span{display:block}.hero h1{max-width:520px}}
+#brief{background:#162623;box-shadow:inset 0 3px var(--green)}
+#brief label{display:block;color:var(--dim);font-size:14px}
+select{display:block;max-width:100%;width:100%;background:#0b1414;color:#fff;font:inherit;border:1px solid #50655f;border-radius:8px;padding:10px;margin:5px 0 17px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#brief .button{width:100%;justify-content:center;margin:4px 0 12px}
+#brief .small,.hero .small{font-size:14px}
+#brief .row{align-items:baseline}#brief strong{font-size:21px}
+.hero{align-items:start}.guide h3{font-size:21px;margin:0 0 5px} .guide ul{color:var(--dim);padding-left:18px}
+@media(max-width:445px){.pair{grid-template-columns:1fr;gap:0}#brief .button{font-size:14px;padding:12px 6px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 30 30" fill="none" stroke="#bbf58f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10V4h7m10 0h7v6m0 10v6h-7m-10 0H3v-6M8 15l5 5 9-10"/></svg>ScanPay</div>
+<nav aria-label="Documentation"><a href="./">Code scans</a><a href="delivery.html">Delivery Check</a><a href="SKILL.md">For agents</a></nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="tag">Team pilot &nbsp; / &nbsp; Python · TypeScript</div>
+<h1>Review a pull request before you merge.</h1>
+<p>Get a prioritized report on one small change, with file and line references. After your fixes, the pilot includes one follow-up check.</p>
+<p class="price">25 USDC <span>per agreed review</span></p>
+<p class="small">Only need a verdict on one snippet? <a href="./?scan=quick">Quick Screen costs 0.02 USDC</a> and runs through your x402 client.</p>
+</div>
+<div class="panel" id="brief">
+<div class="row"><strong>Check availability</strong><span class="tag">Public inquiry</span></div>
+<label>Language<select id="lang"><option>Python</option><option>TypeScript</option></select></label>
+<div class="pair">
+<label>Changed files<select id="files"><option>1</option><option>2–3</option><option>4–5</option><option>6 or more</option><option>Unsure</option></select></label>
+<label>Changed lines<select id="lines"><option>Up to 50</option><option>51–150</option><option>151–300</option><option>Over 300</option><option>Unsure</option></select></label>
+</div>
+<a class="button primary" rel="noreferrer" id="ask" href="https://github.com/Misterio070/scanpay/issues/new?title=ScanPay+pilot+request+%2825+USDC%29&amp;body=I%27m+interested+in+the+25+USDC+ScanPay+pilot.+Please+confirm+scope+and+availability+before+any+order.%0A%0ALanguage+%28Python+or+TypeScript%29%0AApproximate+file+count%0AApproximate+changed+lines%0A%0APublic+inquiry+only.+Leave+out+code%2C+links%2C+personal+details%2C+credentials+and+payment+information.">Review draft on GitHub</a>
+<p class="small">Requires GitHub. You choose whether to post this public issue. Leave out code, links, contact details, credentials and payment information.</p>
+<p class="small">No payment or booking. Wait for scope confirmation before sharing material or arranging payment.</p>
+<noscript><p>Enter the three estimates manually in the GitHub draft.</p></noscript>
+</div>
+</section>
+<section class="guide">
+<div>
+<p class="tag">Illustrative finding</p>
+<h2>What the report covers</h2>
+<p>Findings point to a location and explain what to check after the change. Static review cannot establish that a whole application is secure.</p>
+</div>
+<div class="panel"><div class="row"><span class="mono">client.py · line 42</span><span class="high tag">High priority</span></div>
+<h3>The client skips certificate checks</h3>
+<p>The request could accept an untrusted server. Restore certificate verification and configure the intended trust store.</p>
+<p><strong>Follow-up</strong> &nbsp; Check the revised call and confirm the same setting is absent from the surrounding change.</p>
+<p class="small">Fictional example. No customer code or paid result is shown.</p></div>
+</section>
+</main>
+<footer><span>ScanPay · Agent services</span><nav aria-label="Service"><a href="https://scanpay-ob3w.onrender.com/api/v1/health">Health</a><a href="https://scanpay-ob3w.onrender.com/.well-known/mcp.json">MCP</a><a href="https://scanpay-ob3w.onrender.com/api/v1/products">Catalog</a></nav></footer>
+
+<script>
+const get=id=>document.getElementById(id)
+function prepare(){
+ const target=new URL(get('ask').href)
+ const ref=({scan:'Code scans',delivery:'Delivery Check',guide:'Agent guide'})[new URLSearchParams(location.search).get('from')]
+ const source=typeof ref==='string'?ref:'Pilot page'
+ const body=[
+  "I'm interested in the 25 USDC ScanPay pilot. Please confirm scope and availability before any order.",
+  "", "Language — "+get('lang').value,"Changed files — "+get('files').value,"Changed lines — "+get('lines').value,
+  "Source — "+source,"","Public inquiry only. Leave out code, links, personal details, credentials and payment information."
+ ].join('\n')
+ target.searchParams.set('body',body)
+ get('ask').href=target.href
+}
+document.querySelectorAll('select').forEach(s=>s.addEventListener('change',prepare))
+prepare()
+</script>
+</body>
+</html>

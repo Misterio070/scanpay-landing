@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ScanPay · Check API results for stale data and overcharges</title>
-<meta name="description" content="Check up to ten API results for 0.02 USDC on Base. Review code separately through Quick Screen or Full Scan. Agents can use HTTP or MCP.">
+<title>ScanPay · Compare paid API results with x402 and MCP</title>
+<meta name="description" content="Compare 1–10 results for 0.02 USDC on Base. Check freshness, required fields and charges before using a provider’s response.">
+<meta property="og:title" content="ScanPay · Compare paid API results with x402 and MCP">
+<meta property="og:description" content="Compare 1–10 results for 0.02 USDC on Base. Check freshness, required fields and charges before using a provider’s response.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://misterio070.github.io/scanpay-landing/delivery.html">
+<meta name="twitter:card" content="summary">
 <meta name="referrer" content="no-referrer">
 <link rel="alternate" type="text/plain" href="https://scanpay-ob3w.onrender.com/llms.txt" title="Agent documentation">
 <link rel="alternate" type="application/json" href="offers.json" title="ScanPay offers and request examples">
@@ -52,7 +57,7 @@ h1{font-size:clamp(38px,5vw,64px)}code{overflow-wrap:anywhere}input{width:100%;a
 <body>
 <header>
 <div class="brand"><svg viewBox="0 0 30 30" fill="none" stroke="#bbf58f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10V4h7m10 0h7v6m0 10v6h-7m-10 0H3v-6M8 15l5 5 9-10"/></svg>ScanPay</div>
-<nav aria-label="Documentation"><a href="https://scanpay-ob3w.onrender.com/docs">API docs</a><a href="SKILL.md">For agents</a><a href="./">Code scans</a><a href="https://github.com/Misterio070/scanpay">GitHub</a></nav>
+<nav aria-label="Documentation"><a href="https://scanpay-ob3w.onrender.com/docs">API docs</a><a href="SKILL.md">For agents</a><a href="./">Code scans</a><a href="pilot.html?from=delivery">Team pilot</a><a href="https://github.com/Misterio070/scanpay">GitHub</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -63,6 +68,7 @@ h1{font-size:clamp(38px,5vw,64px)}code{overflow-wrap:anywhere}input{width:100%;a
 <p class="price">0.02 USDC <span>per batch of 1–10 results</span></p>
 <div class="actions"><a href="#connect" class="button primary">Connect your agent ↓</a><button type="button" id="check">Check live price</button></div>
 <p role="status" id="quote">Read-only check. No wallet, payment or job data.</p>
+<p class="small"><a rel="noreferrer" href="https://github.com/Misterio070/scanpay/issues/new?title=ScanPay+Delivery+Check+integration+inquiry&amp;body=I+want+to+use+Delivery+Check+in+an+agent+workflow.%0A%0AInterface+%28MCP+or+HTTP%29%0AApproximate+batches+per+week%0ACheck+needed+%28freshness%2C+fields+or+charges%29%0A%0AThis+is+a+public+inquiry+only.+Do+not+include+data+samples%2C+links%2C+contact+details%2C+secrets+or+payment+information.">Ask about an integration on GitHub</a> · Public, no sensitive data.</p>
 <p class="small"><a href="https://nohumans.directory/l/254f903c-6aa">View independent price checks ↗</a></p>
 </div>
 <div class="panel">

@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ScanPay · Delivery Check and code review for AI agents</title>
-<meta name="description" content="Check up to ten API results for 0.02 USDC on Base. Review code separately through Quick Screen or Full Scan. Agents can use HTTP or MCP.">
+<title>ScanPay · Python, JavaScript and TypeScript code checks for AI agents</title>
+<meta name="description" content="Review a snippet before execution from 0.02 USDC via x402 or ask about a pull request review. See example findings and check the live quote.">
+<meta property="og:title" content="ScanPay · Python, JavaScript and TypeScript code checks for AI agents">
+<meta property="og:description" content="Review a snippet before execution from 0.02 USDC via x402 or ask about a pull request review. See example findings and check the live quote.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://misterio070.github.io/scanpay-landing/">
+<meta name="twitter:card" content="summary">
 <meta name="referrer" content="no-referrer">
 <link rel="alternate" type="text/plain" href="https://scanpay-ob3w.onrender.com/llms.txt" title="Agent documentation">
 <link rel="alternate" type="application/json" href="offers.json" title="ScanPay offers and request examples">
@@ -46,7 +51,7 @@ footer{padding:26px 0 42px;border-top:1px solid var(--line)}.copy{font-size:13px
 <body>
 <header>
 <div class="brand"><svg viewBox="0 0 30 30" fill="none" stroke="#bbf58f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10V4h7m10 0h7v6m0 10v6h-7m-10 0H3v-6M8 15l5 5 9-10"/></svg>ScanPay</div>
-<nav aria-label="Documentation"><a href="https://scanpay-ob3w.onrender.com/docs">API docs</a><a href="SKILL.md">For agents</a><a href="#delivery">Delivery Check</a><a href="https://github.com/Misterio070/scanpay">GitHub</a></nav>
+<nav aria-label="Documentation"><a href="https://scanpay-ob3w.onrender.com/docs">API docs</a><a href="SKILL.md">For agents</a><a href="#delivery">Delivery Check</a><a href="pilot.html?from=scan">Team pilot</a><a href="https://github.com/Misterio070/scanpay">GitHub</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -72,10 +77,11 @@ footer{padding:26px 0 42px;border-top:1px solid var(--line)}.copy{font-size:13px
 <p>The request skips a check that helps confirm the identity of the server. Restore verification and correct the trust store.</p>
 <p class="small">One of six findings in a local sample. This example shows the kind of issue the scanner catches. A clean result cannot guarantee safe code.</p>
 <p><a href="https://github.com/Misterio070/scanpay/blob/main/docs/example-output.json">View sample JSON ↗</a></p>
+<p id="pilot" class="small"><strong>Reviewing a pull request?</strong> Get a prioritized report plus one follow-up. <a href="pilot.html?from=scan">Check the 25 USDC pilot</a></p>
 </aside>
 </section>
 <section class="guide" id="delivery" aria-labelledby="delivery-title">
-<div id="pilot">
+<div>
 <p class="tag">For buying and selling agents</p>
 <h2 id="delivery-title">Did the API deliver?</h2>
 <p>Send up to ten redacted results. Compare the price paid with the quote, flag missing or outdated data and choose the cheapest result that meets your rules.</p>

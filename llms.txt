@@ -20,6 +20,10 @@
 
 - [Recover a missing delivery](https://github.com/Misterio070/scanpay/blob/main/docs/delivery-check.md#recover-a-missing-response) — original proof plus X-ScanPay-Recover only. Never sign again.
 
+## Team review inquiry
+
+- [Check pilot availability](https://misterio070.github.io/scanpay-landing/pilot.html?from=guide) — 25 USDC for one agreed small Python or TypeScript pull request and a follow-up check. Public inquiry only. Share language and size estimates only, never source code, links or personal details. Wait for scope confirmation. This is separate from x402 checkout.
+
 ## Integration
 
 - [Agent guide](https://misterio070.github.io/scanpay-landing/SKILL.md)
