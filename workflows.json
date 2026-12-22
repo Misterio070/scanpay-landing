@@ -1,0 +1,252 @@
+{
+  "sample": "Synthetic observations and expected decisions only. No payment or customer data. Replace order_id with a fresh 128-bit lowercase hex ID per new order. Keep that ID on recovery.",
+  "price": "0.02 USDC per batch of 1–10 observations on Base",
+  "guide": "https://misterio070.github.io/scanpay-landing/workflows.html",
+  "examples": {
+    "weather": {
+      "name": "Weather freshness",
+      "question": "How old is the reading?",
+      "explanation": "A reports a reading 420 seconds old. The limit is 300 seconds. B is within the limit.",
+      "request": {
+        "order_id": "afad927cab5f08a95311bdf0e7ee65b4",
+        "checks": [
+          {
+            "job": "a",
+            "provider": "source-a",
+            "task": "weather",
+            "quote_micro": 3000,
+            "cap_micro": 10000,
+            "charged_micro": 3000,
+            "stage": "complete",
+            "http_status": 200,
+            "rules": [
+              {
+                "field": "temperature_tenths_c",
+                "kind": "integer"
+              }
+            ],
+            "fields": {
+              "temperature_tenths_c": 187
+            },
+            "age_s": 420,
+            "max_age_s": 300
+          },
+          {
+            "job": "b",
+            "provider": "source-b",
+            "task": "weather",
+            "quote_micro": 5000,
+            "cap_micro": 10000,
+            "charged_micro": 5000,
+            "stage": "complete",
+            "http_status": 200,
+            "rules": [
+              {
+                "field": "temperature_tenths_c",
+                "kind": "integer"
+              }
+            ],
+            "fields": {
+              "temperature_tenths_c": 188
+            },
+            "age_s": 90,
+            "max_age_s": 300
+          }
+        ]
+      },
+      "result": {
+        "order_id": "afad927cab5f08a95311bdf0e7ee65b4",
+        "checks": [
+          {
+            "job": "a",
+            "action": "REFRESH",
+            "reasons": [
+              "stale"
+            ],
+            "failed_rule_indexes": [],
+            "quarantine": false
+          },
+          {
+            "job": "b",
+            "action": "ACCEPT",
+            "reasons": [],
+            "failed_rule_indexes": [],
+            "quarantine": false
+          }
+        ],
+        "cheapest_compliant_job_by_task": {
+          "weather": "b"
+        },
+        "counts": {
+          "REFRESH": 1,
+          "ACCEPT": 1
+        },
+        "policy": "1ce1ad8458d74c28152ce64f142d48e9a725ed0456c9641eb704f2321c6fe8e2",
+        "scope": "caller_observations_only",
+        "authorize_payment": false
+      }
+    },
+    "translation": {
+      "name": "Translation field",
+      "question": "Did the response include the target language?",
+      "explanation": "A omitted the required language field. B returned the expected code. This does not grade the translation.",
+      "request": {
+        "order_id": "c35d0a7c71727e23ac930447d1c858f2",
+        "checks": [
+          {
+            "job": "a",
+            "provider": "source-a",
+            "task": "translation",
+            "quote_micro": 3000,
+            "cap_micro": 10000,
+            "charged_micro": 3000,
+            "stage": "complete",
+            "http_status": 200,
+            "rules": [
+              {
+                "field": "target_lang",
+                "kind": "string",
+                "equals": "es"
+              }
+            ],
+            "fields": {}
+          },
+          {
+            "job": "b",
+            "provider": "source-b",
+            "task": "translation",
+            "quote_micro": 5000,
+            "cap_micro": 10000,
+            "charged_micro": 5000,
+            "stage": "complete",
+            "http_status": 200,
+            "rules": [
+              {
+                "field": "target_lang",
+                "kind": "string",
+                "equals": "es"
+              }
+            ],
+            "fields": {
+              "target_lang": "es"
+            }
+          }
+        ]
+      },
+      "result": {
+        "order_id": "c35d0a7c71727e23ac930447d1c858f2",
+        "checks": [
+          {
+            "job": "a",
+            "action": "REJECT",
+            "reasons": [
+              "field_contract_failed"
+            ],
+            "failed_rule_indexes": [
+              0
+            ],
+            "quarantine": false
+          },
+          {
+            "job": "b",
+            "action": "ACCEPT",
+            "reasons": [],
+            "failed_rule_indexes": [],
+            "quarantine": false
+          }
+        ],
+        "cheapest_compliant_job_by_task": {
+          "translation": "b"
+        },
+        "counts": {
+          "REJECT": 1,
+          "ACCEPT": 1
+        },
+        "policy": "1ce1ad8458d74c28152ce64f142d48e9a725ed0456c9641eb704f2321c6fe8e2",
+        "scope": "caller_observations_only",
+        "authorize_payment": false
+      }
+    },
+    "extraction": {
+      "name": "Extraction cost",
+      "question": "Was the quoted price honored?",
+      "explanation": "A was quoted at 3,000 micro-USDC. The caller reported 4,000 charged. Hold it for reconciliation. B matches its quote.",
+      "request": {
+        "order_id": "dd11a3114e7fb037c093c1ddc1dd6060",
+        "checks": [
+          {
+            "job": "a",
+            "provider": "source-a",
+            "task": "extraction",
+            "quote_micro": 3000,
+            "cap_micro": 10000,
+            "charged_micro": 4000,
+            "stage": "complete",
+            "http_status": 200,
+            "rules": [
+              {
+                "field": "text_length",
+                "kind": "integer",
+                "minimum": 1
+              }
+            ],
+            "fields": {
+              "text_length": 832
+            }
+          },
+          {
+            "job": "b",
+            "provider": "source-b",
+            "task": "extraction",
+            "quote_micro": 5000,
+            "cap_micro": 10000,
+            "charged_micro": 5000,
+            "stage": "complete",
+            "http_status": 200,
+            "rules": [
+              {
+                "field": "text_length",
+                "kind": "integer",
+                "minimum": 1
+              }
+            ],
+            "fields": {
+              "text_length": 910
+            }
+          }
+        ]
+      },
+      "result": {
+        "order_id": "dd11a3114e7fb037c093c1ddc1dd6060",
+        "checks": [
+          {
+            "job": "a",
+            "action": "RECONCILE",
+            "reasons": [
+              "charge_above_quote"
+            ],
+            "failed_rule_indexes": [],
+            "quarantine": false
+          },
+          {
+            "job": "b",
+            "action": "ACCEPT",
+            "reasons": [],
+            "failed_rule_indexes": [],
+            "quarantine": false
+          }
+        ],
+        "cheapest_compliant_job_by_task": {
+          "extraction": "b"
+        },
+        "counts": {
+          "RECONCILE": 1,
+          "ACCEPT": 1
+        },
+        "policy": "1ce1ad8458d74c28152ce64f142d48e9a725ed0456c9641eb704f2321c6fe8e2",
+        "scope": "caller_observations_only",
+        "authorize_payment": false
+      }
+    }
+  }
+}

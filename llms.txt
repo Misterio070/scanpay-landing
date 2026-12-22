@@ -9,6 +9,9 @@
 
 ## Delivery Check
 
+- [Build a batch locally](https://misterio070.github.io/scanpay-landing/workflows.html) — prepare a JSON body for an x402 client without sharing observations in the browser.
+- [Three synthetic fixtures](https://misterio070.github.io/scanpay-landing/workflows.json) — weather freshness, missing translation field and web extraction charge mismatch. Inspect examples[key].request and examples[key].result. Replace sample values and generate a fresh 128-bit order ID before a new order.
+
 - [Independent MCP probe history](https://nohumans.directory/l/254f903c-6aa) — public price and protocol checks. See the purchase field separately.
 
 - [Connect a buyer agent](https://misterio070.github.io/scanpay-landing/delivery.html) — batch cost, worked example, signed request rules.

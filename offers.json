@@ -113,7 +113,9 @@
           }
         },
         "external_probe_record": "https://api.nohumans.directory/v1/listings/254f903c-6aa"
-      }
+      },
+      "request_builder": "https://misterio070.github.io/scanpay-landing/workflows.html",
+      "workflow_examples": "https://misterio070.github.io/scanpay-landing/workflows.json"
     }
   ],
   "terms": "Verify the live 402, exact resource, asset, recipient and amount before authorization. No automatic payment, upgrade or replay. Use only sanitized code you may share. Product network restrictions apply. Delivery Check requires redacted fields and a fresh random order_id per batch."

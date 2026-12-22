@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScanPay · Check weather, translation and extraction API results</title>
+<meta name="description" content="Build an x402 or MCP request from three worked examples. Check data age, required fields and prices. Delivery Check costs 0.02 USDC per batch on Base.">
+<meta property="og:title" content="ScanPay · Check weather, translation and extraction API results">
+<meta property="og:description" content="Build an x402 or MCP request from three worked examples. Check data age, required fields and prices. Delivery Check costs 0.02 USDC per batch on Base.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://misterio070.github.io/scanpay-landing/workflows.html">
+<meta name="twitter:card" content="summary">
+<meta name="referrer" content="no-referrer">
+<link rel="alternate" type="text/plain" href="https://scanpay-ob3w.onrender.com/llms.txt" title="Agent documentation">
+<link rel="alternate" type="application/json" href="offers.json" title="ScanPay offers and request examples">
+<link rel="service-desc" type="application/vnd.oai.openapi+json" href="scanpay.openapi.json">
+<link rel="canonical" href="https://misterio070.github.io/scanpay-landing/workflows.html">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Build a ScanPay Delivery Check request", "url": "https://misterio070.github.io/scanpay-landing/workflows.html", "about": {"@type": "Service", "name": "ScanPay Delivery Check", "url": "https://misterio070.github.io/scanpay-landing/delivery.html"}}</script>
+<style>
+.tiers{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px}
+.tiers button{font-size:14px;padding:9px 13px}
+.tiers [aria-pressed=true]{color:var(--green);background:#192d21;border-color:var(--green)}
+#agent-copy{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:18px}
+#agent-copy a{font-size:14px}
+#deliver{min-height:50px;font-size:16px}
+.hero #quote{font-size:14px}
+
+:root{color-scheme:dark;--ink:#f3f6f2;--dim:#b3c0bf;--green:#bbf58f;--line:#344342;--slate:#152221;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:#0b1414;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header,footer{width:min(1100px,90%);margin:auto}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}header{padding:25px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.7px;font-weight:700}.brand svg{width:27px;height:27px}
+a{color:var(--green);text-underline-offset:4px}nav a,footer a{color:var(--dim);font-size:14px;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,p{margin:0}h1,h2{font-weight:650;line-height:1.07;letter-spacing:-.052em}h1{font-size:clamp(40px,5.6vw,74px);margin:15px 0 23px}h2{font-size:clamp(28px,3.1vw,40px);margin-bottom:14px}
+p,ol,footer{color:var(--dim)}.tag,code,pre,.mono{font-family:var(--mono)}.tag{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--green)}
+.hero,.guide{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(24px,6vw,74px);padding:clamp(40px,7vw,82px) 0}
+.hero>*,.guide>*{min-width:0}.hero p{font-size:18px;max-width:520px}.hero .price{color:var(--ink);font-size:20px;font-weight:650;margin:25px 0 14px}.price span{font-weight:400;color:var(--dim);font-size:15px}
+button,.button{display:inline-flex;border-radius:8px;border:1px solid var(--line);color:var(--ink);cursor:pointer;text-decoration:none;align-items:center;background:none;font:inherit;font-weight:600;padding:11px 18px}
+button:hover,.button:hover{border-color:var(--green);text-decoration:none}button:disabled{opacity:.65;cursor:progress}.primary{background:var(--green);color:#112412;border-color:var(--green)}.actions{display:flex;gap:10px;flex-wrap:wrap}
+:focus-visible{outline:3px solid #84dcff;outline-offset:4px}
+#quote{font-size:14px;margin-top:12px;min-height:44px}.panel{border:1px solid var(--line);border-radius:15px;background:var(--slate);padding:clamp(18px,2.5vw,30px)}
+.panel .row{border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:16px}.high{color:#ffd09c}.panel h3{font-size:22px;line-height:1.25;letter-spacing:-.03em;margin:12px 0}
+.mono,.small,footer{font-size:14px}.panel p+p{margin-top:18px}.guide{border-top:1px solid var(--line);grid-template-columns:1fr 1.18fr;align-items:start}.guide p{margin-bottom:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#091212;color:#cdecc1;padding:16px;border-radius:8px;font-size:14px;line-height:1.6}
+ol{padding-left:22px}li{padding-left:5px;margin-bottom:10px}li::marker{color:var(--green)}strong{color:var(--ink)}
+footer{padding:26px 0 42px;border-top:1px solid var(--line)}.copy{font-size:13px;padding:6px 12px}
+@media(max-width:790px){.hero,.guide{grid-template-columns:1fr}header nav{gap:12px}header{padding:16px 0}.panel .row{gap:8px}.hero p{font-size:16px}.hero .price span{display:block}.hero h1{max-width:520px}}
+table{border-collapse:collapse;width:100%;font-size:14px;color:var(--ink);margin-bottom:18px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:13px 3px;border-bottom:1px solid var(--line)}th{color:var(--dim);font-weight:500}
+.good,output{color:var(--green)}.highlight{background:#22382d}output{display:block;font:600 22px var(--mono);margin:14px 0}
+h1{font-size:clamp(38px,5vw,64px)}code{overflow-wrap:anywhere}input{width:100%;accent-color:var(--green);margin:18px 0}
+.hero{align-items:start}.guide{grid-template-columns:1fr 1fr}.dim{font-size:14px;color:var(--dim)}.guide h2{margin-bottom:20px}
+@media(max-width:790px){.guide{grid-template-columns:1fr}}@media(max-width:390px){td,th{font-size:12px;padding:10px 2px}}
+
+#body{max-height:390px;overflow:auto;font-size:13px}
+.hero .small,#info{font-size:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:14px;color:var(--dim);min-width:0}
+input,select{display:block;font:16px var(--mono);color:white;border:1px solid #547065;background:#142524;width:100%;padding:10px;margin:6px 0 14px;border-radius:6px}
+#info{margin-top:12px}#inquiry{margin-bottom:12px}#build{scroll-margin:12px}#url{font-size:13px}
+.hero h1{font-size:clamp(36px,4.6vw,60px)}.hero aside{box-shadow:inset 0 3px var(--green)}
+@media(max-width:410px){.pair{grid-template-columns:1fr}.hero .tiers button{padding:9px}.panel .mono{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 30 30" fill="none" stroke="#bbf58f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10V4h7m10 0h7v6m0 10v6h-7m-10 0H3v-6M8 15l5 5 9-10"/></svg>ScanPay</div>
+<nav aria-label="Documentation"><a href="delivery.html">Delivery Check</a><a href="SKILL.md">For agents</a><a href="./">Code scans</a><a href="pilot.html?from=delivery">Team pilot</a><a href="https://github.com/Misterio070/scanpay">GitHub</a></nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="tag">Delivery Check &nbsp; / &nbsp; Buyer examples</div>
+<h1>Two APIs replied.<br>Which result fits?</h1>
+<p>See how a buyer agent handles stale weather data, a missing translation field or a charge above the quote.</p>
+<div class="tiers" role="group" aria-label="Choose an example">
+<button type="button" data-case="weather" aria-pressed="true">Weather</button>
+<button type="button" data-case="translation" aria-pressed="false">Translation</button>
+<button type="button" data-case="extraction" aria-pressed="false">Web extraction</button>
+</div>
+<p class="price">0.02 USDC <span>per batch of 1–10 observations · Base</span></p>
+<div class="actions"><a class="button primary" href="#build">Build a request ↓</a><button type="button" id="check">Check live price</button></div>
+<p role="status" id="quote">The price check sends no observations and makes no payment.</p>
+</div>
+<aside class="panel" aria-live="polite">
+<div class="row"><span class="tag">Worked example</span><span class="mono">Synthetic data</span></div>
+<h3 id="question">How old is the reading?</h3>
+<table><thead><tr><th>Source</th><th id="col">Age</th><th>Decision</th></tr></thead>
+<tbody><tr><td>A</td><td id="aval">420 s</td><td class="high mono" id="action">REFRESH</td></tr>
+<tr class="highlight"><td>B</td><td id="bval">90 s</td><td class="good mono">ACCEPT</td></tr></tbody></table>
+<p id="desc">A reports a reading 420 seconds old. The limit is 300 seconds. B is within the limit.</p>
+<p class="small">These examples compare supplied facts. They cannot prove settlement, accuracy or a right to a refund.</p>
+<p class="small"><a href="workflows.json">All three requests and expected results</a></p>
+</aside></section>
+<section class="guide" id="build">
+<div>
+<p class="tag">01 &nbsp; / &nbsp; Prepare locally</p>
+<h2>Build a request</h2>
+<p>Start with two sample responses. Change the measurements or charges without entering source text, credentials or personal data. At ten observations the check costs 0.002 USDC each. Use it when a missed error would cost more than the check.</p>
+<div id="editor" hidden>
+<div class="pair" id="measure"></div>
+<div class="pair" id="quotes"></div>
+<div class="pair" id="fees"></div>
+<p class="small">All charges use micro-USDC. Leave a charge blank if unknown. The sample cap is 10,000 per source. Replace these assumptions and any sample values in your own client before purchase.</p>
+<div class="actions"><button type="button" class="primary" id="export">Save request JSON</button><button type="button" id="reset">Reset example</button></div>
+<p class="small" id="info" role="status"></p></div>
+<noscript><a href="workflows.json">Open the examples</a> and replace the order ID locally before use.</noscript>
+</div>
+<div class="panel">
+<div class="row"><span class="tag" id="requestTitle">Request preview</span><button class="copy" type="button" data-copy="body" disabled>Copy JSON</button></div>
+<pre id="body" tabindex="0" aria-label="Current request">Enable JavaScript to generate an order ID.</pre>
+<p class="small" id="copy-body" role="status"></p>
+<p class="small">Edits create a new draft with a random order ID. Keep the exact body you submit. Never regenerate a paid order to retry it.</p>
+</div>
+</section>
+<section class="guide"><div><p class="tag">02 &nbsp; / &nbsp; Buyer authorization</p><h2>Send from your client</h2>
+<p>Use the saved JSON as the POST body or as <code>check_delivery</code> arguments over <a href="delivery.html#connect">MCP</a>. An empty MCP argument object requests terms only.</p>
+<pre id="url">https://scanpay-ob3w.onrender.com/api/v1/trust/check</pre>
+<p class="small">An unsigned POST returns HTTP 402. Check capacity, the exact HTTPS resource, Base USDC asset, recipient and 20,000 units against your independently approved limits. Only then let your x402 v2 client authorize the same request once.</p>
+<p><a href="delivery.html#connect">Connect a client</a> · <a href="scanpay.openapi.json">OpenAPI</a></p></div>
+<div><p class="tag">03 &nbsp; / &nbsp; Match the result</p><h2>Keep the receipt</h2>
+<p>Match the order ID and every job in the response. Use only accepted jobs. A refresh decision never authorizes another charge.</p>
+<p>Lost the response? Stop. Keep the original proof and batch private. <a href="https://github.com/Misterio070/scanpay/blob/main/docs/delivery-check.md#recover-a-missing-response">Recovery</a> depends on a retained reservation. Storage after host replacement is unverified.</p>
+<a class="button" id="inquiry" rel="noreferrer" href="delivery.html">Ask about integration</a>
+<p class="small">Review a public GitHub draft first. Only the example category goes into the draft. Leave out links, data, contact details and payment information.</p>
+</div></section>
+</main>
+<footer><span>ScanPay · Agent services</span><nav aria-label="Service"><a href="https://scanpay-ob3w.onrender.com/api/v1/health">Health</a><a href="https://scanpay-ob3w.onrender.com/.well-known/mcp.json">MCP</a><a href="https://scanpay-ob3w.onrender.com/api/v1/products">Catalog</a></nav></footer>
+<script type="application/json" id="fixtures">{"weather":{"name":"Weather freshness","question":"How old is the reading?","explanation":"A reports a reading 420 seconds old. The limit is 300 seconds. B is within the limit.","request":{"order_id":"afad927cab5f08a95311bdf0e7ee65b4","checks":[{"job":"a","provider":"source-a","task":"weather","quote_micro":3000,"cap_micro":10000,"charged_micro":3000,"stage":"complete","http_status":200,"rules":[{"field":"temperature_tenths_c","kind":"integer"}],"fields":{"temperature_tenths_c":187},"age_s":420,"max_age_s":300},{"job":"b","provider":"source-b","task":"weather","quote_micro":5000,"cap_micro":10000,"charged_micro":5000,"stage":"complete","http_status":200,"rules":[{"field":"temperature_tenths_c","kind":"integer"}],"fields":{"temperature_tenths_c":188},"age_s":90,"max_age_s":300}]},"result":{"order_id":"afad927cab5f08a95311bdf0e7ee65b4","checks":[{"job":"a","action":"REFRESH","reasons":["stale"],"failed_rule_indexes":[],"quarantine":false},{"job":"b","action":"ACCEPT","reasons":[],"failed_rule_indexes":[],"quarantine":false}],"cheapest_compliant_job_by_task":{"weather":"b"},"counts":{"REFRESH":1,"ACCEPT":1},"policy":"1ce1ad8458d74c28152ce64f142d48e9a725ed0456c9641eb704f2321c6fe8e2","scope":"caller_observations_only","authorize_payment":false}},"translation":{"name":"Translation field","question":"Did the response include the target language?","explanation":"A omitted the required language field. B returned the expected code. This does not grade the translation.","request":{"order_id":"c35d0a7c71727e23ac930447d1c858f2","checks":[{"job":"a","provider":"source-a","task":"translation","quote_micro":3000,"cap_micro":10000,"charged_micro":3000,"stage":"complete","http_status":200,"rules":[{"field":"target_lang","kind":"string","equals":"es"}],"fields":{}},{"job":"b","provider":"source-b","task":"translation","quote_micro":5000,"cap_micro":10000,"charged_micro":5000,"stage":"complete","http_status":200,"rules":[{"field":"target_lang","kind":"string","equals":"es"}],"fields":{"target_lang":"es"}}]},"result":{"order_id":"c35d0a7c71727e23ac930447d1c858f2","checks":[{"job":"a","action":"REJECT","reasons":["field_contract_failed"],"failed_rule_indexes":[0],"quarantine":false},{"job":"b","action":"ACCEPT","reasons":[],"failed_rule_indexes":[],"quarantine":false}],"cheapest_compliant_job_by_task":{"translation":"b"},"counts":{"REJECT":1,"ACCEPT":1},"policy":"1ce1ad8458d74c28152ce64f142d48e9a725ed0456c9641eb704f2321c6fe8e2","scope":"caller_observations_only","authorize_payment":false}},"extraction":{"name":"Extraction cost","question":"Was the quoted price honored?","explanation":"A was quoted at 3,000 micro-USDC. The caller reported 4,000 charged. Hold it for reconciliation. B matches its quote.","request":{"order_id":"dd11a3114e7fb037c093c1ddc1dd6060","checks":[{"job":"a","provider":"source-a","task":"extraction","quote_micro":3000,"cap_micro":10000,"charged_micro":4000,"stage":"complete","http_status":200,"rules":[{"field":"text_length","kind":"integer","minimum":1}],"fields":{"text_length":832}},{"job":"b","provider":"source-b","task":"extraction","quote_micro":5000,"cap_micro":10000,"charged_micro":5000,"stage":"complete","http_status":200,"rules":[{"field":"text_length","kind":"integer","minimum":1}],"fields":{"text_length":910}}]},"result":{"order_id":"dd11a3114e7fb037c093c1ddc1dd6060","checks":[{"job":"a","action":"RECONCILE","reasons":["charge_above_quote"],"failed_rule_indexes":[],"quarantine":false},{"job":"b","action":"ACCEPT","reasons":[],"failed_rule_indexes":[],"quarantine":false}],"cheapest_compliant_job_by_task":{"extraction":"b"},"counts":{"RECONCILE":1,"ACCEPT":1},"policy":"1ce1ad8458d74c28152ce64f142d48e9a725ed0456c9641eb704f2321c6fe8e2","scope":"caller_observations_only","authorize_payment":false}}}</script>
+<script>
+const el=id=>document.getElementById(id)
+document.querySelectorAll('[data-copy]').forEach(button=>button.onclick=async()=>{
+  const id=button.dataset.copy, field=el(id), status=el('copy-'+id)
+  try{await navigator.clipboard.writeText(field.textContent);status.textContent='Copied. No payment initiated.'}
+  catch{const r=document.createRange();r.selectNodeContents(field);getSelection().removeAllRanges();getSelection().addRange(r);status.textContent='Selected. Use your copy shortcut.'}
+})
+el('check').onclick=async()=>{
+  const url='https://scanpay-ob3w.onrender.com/api/v1/trust/', out=el('quote')
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),60000)
+  const opts={signal:controller.signal,credentials:'omit',cache:'no-store',redirect:'error'}
+  el('check').disabled=true
+  out.textContent='Checking live terms and capacity…'
+  try{
+    const [s,q]=await Promise.all([fetch(url+'status',opts),fetch(url+'check',opts)])
+    if(!s.ok||q.status!==402)throw Error()
+    const status=await s.json(), terms=await q.json(), a=terms.accepts[0]
+    const h=JSON.parse(atob(q.headers.get('payment-required')||'')), signed=h.accepts[0]
+    if(h.x402Version!==2||h.resource.url!==url+'check'||h.accepts.length!==1||
+      !['network','asset','payTo','amount','scheme','maxTimeoutSeconds'].every(k=>signed[k]===a[k])||
+      !Number.isInteger(a.maxTimeoutSeconds)||a.maxTimeoutSeconds<=0||
+      terms.x402Version!==2||terms.resource.url!==url+'check'||terms.accepts.length!==1||
+      a.network!=='eip155:8453'||a.scheme!=='exact'||a.amount!=='20000'||
+      a.asset.toLowerCase()!=='0x833589fcd6edb6e08f4c7c32d4f71b54bda02913'||
+      a.payTo.toLowerCase()!=='0xb295e606f38c363b476fc546c27226b5fbcaaefa')throw Error()
+    out.textContent=status.ready===true&&status.enabled===true&&status.capacity.available>0?
+      'Ready · 0.02 USDC per batch on Base. No payment made.':'0.02 USDC per batch. Capacity is on hold. Wait before signing.'
+  }catch{out.textContent='Live terms could not be verified. Do not sign. Check the status link below.'}
+  finally{clearTimeout(timer);el('check').disabled=false}
+}
+const examples=JSON.parse(el('fixtures').textContent)
+let key, draft
+const options=['weather','translation','extraction']
+const controls=document.querySelectorAll('[data-case]')
+function field(box,caption,value,max,labels){
+  const label=document.createElement('label'), input=document.createElement(labels?'select':'input')
+  label.textContent=caption
+  if(labels) labels.forEach((v,i)=>input.add(new Option(v,String(i))))
+  else Object.assign(input,{type:'number',min:'0',max:String(max),step:'1',required:box!=='fees'})
+  input.value=String(value)
+  label.append(input)
+  el(box).append(label)
+  input.oninput=render
+  return input
+}
+let measures=[],quotes=[],fees=[]
+function render(){
+  const valid=[...measures,...quotes,...fees].every(x=>x.validity.valid)
+  const copy=document.querySelector('[data-copy="body"]')
+  el('copy-body').textContent=''
+  draft=null
+  el('export').disabled=copy.disabled=true
+  el('body').textContent='Check all values before export.'
+  el('info').textContent='Use whole numbers within the allowed range.'
+  if(!valid)return
+  if(!globalThis.crypto?.getRandomValues){el('info').textContent='A secure random source is required.';return}
+  const req=JSON.parse(JSON.stringify(examples[key].request))
+  req.order_id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
+  req.checks.forEach((job,i)=>{
+    const value=Number(measures[i].value)
+    if(key==='weather')job.age_s=value
+    if(key==='translation')job.fields=value===0?{}:{target_lang:value===1?'es':'fr'}
+    if(key==='extraction')job.fields.text_length=value
+    job.quote_micro=Number(quotes[i].value)
+    job.charged_micro=fees[i].value===''?null:Number(fees[i].value)
+  })
+  draft=JSON.stringify(req,null,2)
+  el('body').textContent=draft
+  el('export').disabled=copy.disabled=false
+  const same=JSON.stringify(req.checks)===JSON.stringify(examples[key].request.checks)
+  el('info').textContent=same?'Sample draft only. Nothing sent.':'Custom draft. The example above stays fixed. Decisions require a paid request.'
+}
+function setup(){
+  key=options.includes(location.hash.slice(1))?location.hash.slice(1):options.includes(key)?key:'weather'
+  const item=examples[key],jobs=item.request.checks
+  controls.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===key)))
+  el('question').textContent=item.question
+  el('desc').textContent=item.explanation
+  el('action').textContent=item.result.checks[0].action
+  const cols={weather:['Age','420 s','90 s'],translation:['Target','Missing','es'],extraction:['Charged (µUSDC)','4,000','5,000']}[key]
+  ;['col','aval','bval'].forEach((v,i)=>el(v).textContent=cols[i])
+  el('requestTitle').textContent=item.name
+  el('measure').replaceChildren()
+  el('fees').replaceChildren()
+  el('quotes').replaceChildren()
+  measures=jobs.map((j,i)=>{
+    const who=i?'B · ':'A · '
+    if(key==='weather')return field('measure',who+'Age (seconds)',j.age_s,4294967295)
+    if(key==='translation')return field('measure',who+'Target field',i,2,['Missing','es','fr'])
+    return field('measure',who+'Text length',j.fields.text_length,1000000000000)
+  })
+  quotes=jobs.map((j,i)=>field('quotes',(i?'B':'A')+' · Quote (µUSDC)',j.quote_micro,1000000000000))
+  fees=jobs.map((j,i)=>field('fees',(i?'B':'A')+' · Charge (µUSDC)',j.charged_micro,1000000000000))
+  const params=new URLSearchParams({title:'ScanPay Delivery Check integration inquiry — '+item.name,body:'I am evaluating the '+item.name+' example for an agent workflow.\n\nInterface (HTTP or MCP)\nApproximate batches per week\n\nSource — ScanPay workflow examples. Public inquiry only. Please omit links, samples, personal details, credentials and payment data.'})
+  el('inquiry').href='https://github.com/Misterio070/scanpay/issues/new?'+params
+  el('editor').hidden=false
+  render()
+}
+controls.forEach(b=>b.onclick=()=>{if(key!==b.dataset.case){location.hash=b.dataset.case}})
+window.addEventListener('hashchange',()=>{if(options.includes(location.hash.slice(1))&&location.hash.slice(1)!==key)setup()})
+el('reset').onclick=setup
+el('export').onclick=()=>{
+  if(!draft)return
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([draft+'\n'],{type:'application/json'}))
+  a.download='scanpay-'+key+'-'+JSON.parse(draft).order_id.slice(0,8)+'.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+setup()
+</script></body></html>

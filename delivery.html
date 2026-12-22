@@ -68,6 +68,7 @@ h1{font-size:clamp(38px,5vw,64px)}code{overflow-wrap:anywhere}input{width:100%;a
 <p class="price">0.02 USDC <span>per batch of 1–10 results</span></p>
 <div class="actions"><a href="#connect" class="button primary">Connect your agent ↓</a><button type="button" id="check">Check live price</button></div>
 <p role="status" id="quote">Read-only check. No wallet, payment or job data.</p>
+<p class="small"><a href="workflows.html">Build a request from an example ↗</a></p>
 <p class="small"><a rel="noreferrer" href="https://github.com/Misterio070/scanpay/issues/new?title=ScanPay+Delivery+Check+integration+inquiry&amp;body=I+want+to+use+Delivery+Check+in+an+agent+workflow.%0A%0AInterface+%28MCP+or+HTTP%29%0AApproximate+batches+per+week%0ACheck+needed+%28freshness%2C+fields+or+charges%29%0A%0AThis+is+a+public+inquiry+only.+Do+not+include+data+samples%2C+links%2C+contact+details%2C+secrets+or+payment+information.">Ask about an integration on GitHub</a> · Public, no sensitive data.</p>
 <p class="small"><a href="https://nohumans.directory/l/254f903c-6aa">View independent price checks ↗</a></p>
 </div>
@@ -84,6 +85,7 @@ h1{font-size:clamp(38px,5vw,64px)}code{overflow-wrap:anywhere}input{width:100%;a
 <p>A is too old. B and C both pass, and B costs less. All three charges matched their quotes.</p>
 <p class="small">Synthetic inputs. This check evaluates the evidence supplied by the caller. It cannot prove a price is true or a charge settled.</p>
 <p><a href="batch-example.json">See the request and result ↗</a></p>
+<p class="small">Try <a href="workflows.html#weather">weather</a>, <a href="workflows.html#translation">translation</a> or <a href="workflows.html#extraction">web extraction</a>.</p>
 </div>
 </section>
 <section class="guide" id="connect">
@@ -153,7 +155,11 @@ el('check').onclick=async()=>{
     const [s,q]=await Promise.all([fetch(url+'status',opts),fetch(url+'check',opts)])
     if(!s.ok||q.status!==402)throw Error()
     const status=await s.json(), terms=await q.json(), a=terms.accepts[0]
-    if(terms.x402Version!==2||terms.resource.url!==url+'check'||terms.accepts.length!==1||
+    const h=JSON.parse(atob(q.headers.get('payment-required')||'')), signed=h.accepts[0]
+    if(h.x402Version!==2||h.resource.url!==url+'check'||h.accepts.length!==1||
+      !['network','asset','payTo','amount','scheme','maxTimeoutSeconds'].every(k=>signed[k]===a[k])||
+      !Number.isInteger(a.maxTimeoutSeconds)||a.maxTimeoutSeconds<=0||
+      terms.x402Version!==2||terms.resource.url!==url+'check'||terms.accepts.length!==1||
       a.network!=='eip155:8453'||a.scheme!=='exact'||a.amount!=='20000'||
       a.asset.toLowerCase()!=='0x833589fcd6edb6e08f4c7c32d4f71b54bda02913'||
       a.payTo.toLowerCase()!=='0xb295e606f38c363b476fc546c27226b5fbcaaefa')throw Error()
